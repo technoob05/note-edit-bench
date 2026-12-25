@@ -15,6 +15,7 @@ def sh(c):
 
 sh("nvidia-smi -L; python -V; pip -q install uv")
 sh("git clone -q --depth 1 https://github.com/ben2002chou/notesep /content/notesep; cd /content/notesep; git rev-parse HEAD; uv venv -q -p 3.12 /content/ns; uv pip install -q -p /content/ns/bin/python . && /content/ns/bin/notesep download")
-sh(f"/content/ns/bin/python {H}/notesep_run.py {H}/in {O}")
-sh("pip -q install 'git+https://github.com/mimbres/spansynth-edit.git#egg=spansynth-edit[diffusers]' ; pip list 2>/dev/null | grep -iE 'diffusers|torch |spansynth'")
+for k in range(12):
+    sh(f"/content/ns/bin/python {H}/notesep_run.py {H}/in {O} {k}")
+sh("pip -q install 'spansynth-edit[diffusers] @ git+https://github.com/mimbres/spansynth-edit.git' ; pip list 2>/dev/null | grep -iE 'diffusers|torch |spansynth'")
 sh(f"python {H}/span_run.py {H}/in {O}")

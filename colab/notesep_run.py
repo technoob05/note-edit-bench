@@ -1,19 +1,21 @@
 import json, sys, time
 from pathlib import Path
-import numpy as np, soundfile as sf
+import numpy as np
 from notesep import NoteSep
-I, O = Path(sys.argv[1]), Path(sys.argv[2])
-cases = json.loads((I / "cases.json").read_text())
+I, O, k = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
+cases = json.loads((I / "cases.json").read_text())[k::12]
 model = NoteSep(device="auto")
 t0 = time.time()
 for c in cases:
-    sc = [{k: n[k] for k in ("id", "pitch", "start", "end")} for n in c["score"]]
-    b = model.separate(str(I / f"{c['name']}.flac"), sc)
+    f = O / f"notesep_{c['name']}.npz"
+    if f.exists():
+        continue
+    t = next(n for n in c["score"] if n["id"] == c["target"])
+    w = max(0.0, t["start"] - 1.8)
+    sc = [{q: n[q] for q in ("id", "pitch", "start", "end")} for n in c["score"]]
+    b = model.separate(str(I / f"{c['name']}.flac"), sc, window_start=w, window_seconds=5.0)
     ids = [str(n["id"]) for n in b.notes]
-    t = ids.index(c["target"])
-    est = np.asarray(b.stems[t], np.float64)
-    others = {i: {"mute": True} for i in ids if i != c["target"]}
-    solo = np.asarray(b.render({**others, c["target"]: {"pitchShift": 2}}), np.float64).ravel()
-    np.savez_compressed(O / f"notesep_{c['name']}.npz", mute=np.asarray(b.render({c["target"]: {"mute": True}}), np.float32).ravel(),
-                        up2=np.asarray(b.render({c["target"]: {"pitchShift": 2}}), np.float32).ravel(), est=est.astype(np.float32), solo=solo.astype(np.float32), sr=b.sample_rate)
-print("notesep", len(cases), "cases", round(time.time() - t0), "s", flush=True)
+    i = ids.index(c["target"])
+    solo = b.render({**{q: {"mute": True} for q in ids if q != c["target"]}, c["target"]: {"pitchShift": 2}})
+    np.savez_compressed(f, w=w, est=np.asarray(b.stems[i], np.float32), total=np.asarray(b.render(), np.float32).ravel(), solo=np.asarray(solo, np.float32).ravel(), sr=b.sample_rate)
+    print(c["name"], len(ids), "notes", round(time.time() - t0), "s", flush=True)
