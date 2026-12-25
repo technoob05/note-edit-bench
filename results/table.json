@@ -451,134 +451,264 @@
  "pitchnet_score|melody": 9.3,
  "pitchnet_score|chord": 4.3,
  "pitchnet_score|octave": 3.0,
- "pitchnet_auto|mute|own": [
-  9.4,
+ "pitchnet_app|mute|own": [
+  12.3,
   [
-   3.7,
+   3.5,
    14.4
   ],
   24
  ],
- "pitchnet_auto|mute|band": [
+ "pitchnet_app|mute|band": [
+  0.1,
+  [
+   -0.0,
+   1.4
+  ],
+  24
+ ],
+ "pitchnet_app|mute|drums": [
   -0.0,
   [
    -0.3,
-   -0.0
+   1.2
   ],
   24
  ],
- "pitchnet_auto|mute|drums": [
-  -0.1,
+ "pitchnet_app|mute_spec|own": [
+  14.7,
   [
-   -1.4,
-   -0.0
-  ],
-  24
- ],
- "pitchnet_auto|mute_spec|own": [
-  10.5,
-  [
-   3.2,
+   3.0,
    16.3
   ],
   24
  ],
- "pitchnet_auto|mute_spec|band": [
+ "pitchnet_app|mute_spec|band": [
+  0.0,
+  [
+   -0.1,
+   1.5
+  ],
+  24
+ ],
+ "pitchnet_app|mute_spec|drums": [
   -0.0,
   [
    -0.5,
-   0.0
+   0.5
   ],
   24
  ],
- "pitchnet_auto|mute_spec|drums": [
-  -0.4,
+ "pitchnet_app|by_mute|own": [
+  38.7,
   [
-   -2.1,
-   0.0
-  ],
-  24
- ],
- "pitchnet_auto|by_mute|own": [
-  38.5,
-  [
-   22.9,
-   43.2
-  ],
-  24
- ],
- "pitchnet_auto|by_mute|band": [
-  25.9,
-  [
-   19.3,
-   45.1
-  ],
-  24
- ],
- "pitchnet_auto|by_mute|drums": [
-  20.7,
-  [
-   18.3,
-   45.2
-  ],
-  24
- ],
- "pitchnet_auto|up2_spec|own": [
-  3.3,
-  [
-   2.2,
-   6.1
-  ],
-  24
- ],
- "pitchnet_auto|up2_spec|band": [
-  -0.0,
-  [
-   -1.5,
-   -0.0
-  ],
-  24
- ],
- "pitchnet_auto|up2_spec|drums": [
-  -0.7,
-  [
-   -3.3,
-   -0.0
-  ],
-  24
- ],
- "pitchnet_auto|by_up2|own": [
-  36.9,
-  [
-   25.9,
+   36.2,
    40.5
   ],
   24
  ],
- "pitchnet_auto|by_up2|band": [
-  24.5,
+ "pitchnet_app|by_mute|band": [
+  24.0,
+  [
+   21.1,
+   33.0
+  ],
+  24
+ ],
+ "pitchnet_app|by_mute|drums": [
+  23.7,
+  [
+   22.1,
+   26.1
+  ],
+  24
+ ],
+ "pitchnet_app|up2_spec|own": [
+  3.4,
+  [
+   2.9,
+   6.7
+  ],
+  24
+ ],
+ "pitchnet_app|up2_spec|band": [
+  0.0,
+  [
+   -0.6,
+   0.4
+  ],
+  24
+ ],
+ "pitchnet_app|up2_spec|drums": [
+  -0.1,
+  [
+   -0.9,
+   0.8
+  ],
+  24
+ ],
+ "pitchnet_app|by_up2|own": [
+  37.6,
+  [
+   35.6,
+   39.7
+  ],
+  24
+ ],
+ "pitchnet_app|by_up2|band": [
+  23.6,
   [
    19.5,
-   42.3
+   31.8
   ],
   24
  ],
- "pitchnet_auto|by_up2|drums": [
-  19.7,
+ "pitchnet_app|by_up2|drums": [
+  24.3,
   [
-   16.8,
-   40.6
+   22.6,
+   27.5
   ],
   24
  ],
- "pitchnet_auto|drop": [
-  11.0,
+ "pitchnet_app|drop": [
+  12.2,
   [
-   5.1,
-   15.9
+   4.3,
+   15.1
   ]
  ],
- "pitchnet_auto|melody": -0.0,
- "pitchnet_auto|chord": -0.1,
- "pitchnet_auto|octave": -3.6
+ "pitchnet_app|melody": 4.7,
+ "pitchnet_app|chord": -0.2,
+ "pitchnet_app|octave": -1.2,
+ "pitchnet_guided|mute|own": [
+  12.7,
+  [
+   7.8,
+   15.4
+  ],
+  24
+ ],
+ "pitchnet_guided|mute|band": [
+  0.0,
+  [
+   -0.5,
+   1.7
+  ],
+  24
+ ],
+ "pitchnet_guided|mute|drums": [
+  -0.0,
+  [
+   -0.0,
+   1.5
+  ],
+  24
+ ],
+ "pitchnet_guided|mute_spec|own": [
+  14.7,
+  [
+   9.1,
+   16.9
+  ],
+  24
+ ],
+ "pitchnet_guided|mute_spec|band": [
+  0.0,
+  [
+   -1.0,
+   1.7
+  ],
+  24
+ ],
+ "pitchnet_guided|mute_spec|drums": [
+  -0.0,
+  [
+   -0.0,
+   1.2
+  ],
+  24
+ ],
+ "pitchnet_guided|by_mute|own": [
+  38.0,
+  [
+   36.3,
+   39.7
+  ],
+  24
+ ],
+ "pitchnet_guided|by_mute|band": [
+  24.8,
+  [
+   21.8,
+   33.9
+  ],
+  24
+ ],
+ "pitchnet_guided|by_mute|drums": [
+  24.2,
+  [
+   22.9,
+   27.0
+  ],
+  24
+ ],
+ "pitchnet_guided|up2_spec|own": [
+  3.5,
+  [
+   2.9,
+   6.7
+  ],
+  24
+ ],
+ "pitchnet_guided|up2_spec|band": [
+  0.0,
+  [
+   -0.4,
+   0.4
+  ],
+  24
+ ],
+ "pitchnet_guided|up2_spec|drums": [
+  -0.0,
+  [
+   -0.5,
+   1.0
+  ],
+  24
+ ],
+ "pitchnet_guided|by_up2|own": [
+  37.3,
+  [
+   35.6,
+   39.1
+  ],
+  24
+ ],
+ "pitchnet_guided|by_up2|band": [
+  24.9,
+  [
+   19.8,
+   33.1
+  ],
+  24
+ ],
+ "pitchnet_guided|by_up2|drums": [
+  24.4,
+  [
+   22.6,
+   30.9
+  ],
+  24
+ ],
+ "pitchnet_guided|drop": [
+  12.6,
+  [
+   8.3,
+   16.2
+  ]
+ ],
+ "pitchnet_guided|melody": 4.7,
+ "pitchnet_guided|chord": -0.0,
+ "pitchnet_guided|octave": -1.4
 }

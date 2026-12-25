@@ -1,0 +1,36 @@
+nothing        mute       own    0.0 [0.0, 0.0] n=24 | band    0.0 [0.0, 0.0] n=24 | drums    0.0 [0.0, 0.0] n=24
+nothing        mute_spec  own    0.0 [0.0, 0.0] n=24 | band    0.0 [0.0, 0.0] n=24 | drums    0.0 [0.0, 0.0] n=24
+nothing        by_mute    own   50.1 [46.9, 52.5] n=24 | band   47.3 [46.4, 49.3] n=24 | drums   46.4 [46.0, 47.8] n=24
+nothing        up2_spec   own    0.0 [0.0, 0.0] n=24 | band    0.0 [0.0, 0.0] n=24 | drums    0.0 [0.0, 0.0] n=24
+nothing        by_up2     own   48.1 [46.7, 51.1] n=24 | band   45.4 [44.3, 47.4] n=24 | drums   45.7 [44.1, 46.9] n=24
+oracle         mute       own  215.6 [213.8, 216.6] n=24 | band  215.6 [213.8, 216.6] n=24 | drums  215.6 [213.8, 216.6] n=24
+oracle         mute_spec  own  188.7 [187.7, 191.1] n=24 | band  188.5 [187.1, 190.3] n=24 | drums  188.4 [187.0, 190.2] n=24
+oracle         by_mute    own  201.9 [201.3, 202.5] n=24 | band  207.8 [207.2, 208.5] n=24 | drums  208.1 [207.6, 208.9] n=24
+oracle         up2_spec   own  190.0 [188.2, 190.8] n=24 | band  189.4 [187.8, 190.5] n=24 | drums  189.6 [187.8, 190.4] n=24
+oracle         by_up2     own  201.9 [201.2, 202.5] n=24 | band  207.7 [207.1, 208.5] n=24 | drums  208.1 [207.5, 208.8] n=24
+mask           mute       own   12.5 [11.2, 13.2] n=24 | band    4.8 [4.2, 5.6] n=24 | drums    4.4 [3.8, 5.3] n=24
+mask           mute_spec  own   14.0 [11.4, 14.8] n=24 | band    5.9 [5.0, 8.3] n=24 | drums    5.3 [4.2, 7.3] n=24
+mask           by_mute    own   36.2 [30.9, 37.8] n=24 | band   34.1 [32.2, 36.3] n=24 | drums   33.4 [31.4, 35.2] n=24
+mask           drop own to drums [6.9, [6.2, 9.0]] missed 0
+               in drums mix: {'melody': 9.1, 'chord': 3.6, 'octave': 3.4}
+pitchnet_score mute       own   14.6 [13.7, 16.4] n=24 | band    5.9 [4.8, 7.9] n=24 | drums    4.7 [4.2, 4.9] n=24
+pitchnet_score mute_spec  own   15.8 [14.6, 18.4] n=24 | band    7.4 [5.2, 9.4] n=24 | drums    5.0 [4.0, 6.1] n=24
+pitchnet_score by_mute    own   37.6 [31.6, 41.3] n=24 | band   36.1 [33.6, 38.0] n=24 | drums   32.5 [29.6, 34.4] n=24
+pitchnet_score up2_spec   own    8.5 [7.4, 12.4] n=24 | band    3.1 [2.0, 5.9] n=24 | drums    2.6 [1.6, 4.2] n=24
+pitchnet_score by_up2     own   37.2 [30.7, 41.1] n=24 | band   34.4 [31.6, 36.8] n=24 | drums   33.7 [32.0, 34.8] n=24
+pitchnet_score drop own to drums [10.3, [9.0, 12.5]] missed 0
+               in drums mix: {'melody': 9.3, 'chord': 4.3, 'octave': 3.0}
+pitchnet_app   mute       own   12.3 [3.5, 14.4] n=24 | band    0.1 [-0.0, 1.4] n=24 | drums   -0.0 [-0.3, 1.2] n=24
+pitchnet_app   mute_spec  own   14.7 [3.0, 16.3] n=24 | band    0.0 [-0.1, 1.5] n=24 | drums   -0.0 [-0.5, 0.5] n=24
+pitchnet_app   by_mute    own   38.7 [36.2, 40.5] n=24 | band   24.0 [21.1, 33.0] n=24 | drums   23.7 [22.1, 26.1] n=24
+pitchnet_app   up2_spec   own    3.4 [2.9, 6.7] n=24 | band    0.0 [-0.6, 0.4] n=24 | drums   -0.1 [-0.9, 0.8] n=24
+pitchnet_app   by_up2     own   37.6 [35.6, 39.7] n=24 | band   23.6 [19.5, 31.8] n=24 | drums   24.3 [22.6, 27.5] n=24
+pitchnet_app   drop own to drums [12.2, [4.3, 15.1]] missed 9
+               in drums mix: {'melody': 4.7, 'chord': -0.2, 'octave': -1.2}
+pitchnet_guidedmute       own   12.7 [7.8, 15.4] n=24 | band    0.0 [-0.5, 1.7] n=24 | drums   -0.0 [-0.0, 1.5] n=24
+pitchnet_guidedmute_spec  own   14.7 [9.1, 16.9] n=24 | band    0.0 [-1.0, 1.7] n=24 | drums   -0.0 [-0.0, 1.2] n=24
+pitchnet_guidedby_mute    own   38.0 [36.3, 39.7] n=24 | band   24.8 [21.8, 33.9] n=24 | drums   24.2 [22.9, 27.0] n=24
+pitchnet_guidedup2_spec   own    3.5 [2.9, 6.7] n=24 | band    0.0 [-0.4, 0.4] n=24 | drums   -0.0 [-0.5, 1.0] n=24
+pitchnet_guidedby_up2     own   37.3 [35.6, 39.1] n=24 | band   24.9 [19.8, 33.1] n=24 | drums   24.4 [22.6, 30.9] n=24
+pitchnet_guideddrop own to drums [12.6, [8.3, 16.2]] missed 8
+               in drums mix: {'melody': 4.7, 'chord': -0.0, 'octave': -1.4}
