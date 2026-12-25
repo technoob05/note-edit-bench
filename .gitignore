@@ -1,0 +1,6 @@
+data/
+out/
+build/
+__pycache__/
+.venv/
+*.sf2
