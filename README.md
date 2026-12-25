@@ -23,11 +23,14 @@ Mute gain in dB, median of 24 notes, higher is better.
 | Do nothing | 0 | 0 | 0 |
 | Simple mask, told the note | 12.5 | 4.8 | 4.4 |
 | PitchNet engine, told the note | 14.6 | 5.9 | 4.7 |
+| NoteSep, told the note | 13.9 | 5.6 | 4.5 |
 | PitchNet, finds notes itself | 12.3 | 0.1 | 0.0 |
 
 By the rule fixed in advance, removing one note from a full mix is not solved here: no system reaches 10 dB with drums. PitchNet loses 10.3 dB [9.0, 12.5] between the instrument alone and the band with drums.
 
-NoteSep and SpanSynth-Edit are still being run and are not in this table yet.
+NoteSep loses 9.0 dB [7.0, 11.5] in the same comparison.
+
+SpanSynth-Edit is not in this table. It leaves the music outside the edited span almost untouched, but makes all the sound inside that span again, so a sample by sample score is unfair to it. 43 of 72 cases are scored so far, in `results/table.txt`; the rest are being run again because their files were not downloaded.
 
 ## What this does not show
 

@@ -8,7 +8,7 @@ cases = json.loads((I / "cases.json").read_text())
 pipe = DiffusionPipeline.from_pretrained("mimbres/spansynth-edit", custom_pipeline="pipeline", trust_remote_code=True).to("cuda")
 t0 = time.time()
 from math import gcd
-for c in cases:
+for c in cases[int(sys.argv[3]) if len(sys.argv) > 3 else 0 :]:
     out = {}
     for e in ("mute", "up2"):
         torch.manual_seed(0)

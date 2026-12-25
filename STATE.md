@@ -1,11 +1,11 @@
 # STATE
 
 ## Now
-2026-12-25: PitchNet xong 72/72. NoteSep và SpanSynth-Edit đang chạy trên Colab (T4), tệp về `colab/out`.
+2026-12-25: PitchNet và NoteSep xong 72/72, gần bằng nhau. SpanSynth-Edit mới có 43/72 (29 tệp cuối không kịp tải về), đang chạy lại bằng `colab/main_span.py`.
 Phim dùng số PitchNet: `active/content-pipeline/content/vot-mot-not`.
 
 ## Running jobs
-- Colab job `note-edit-screen`, bản ghi ở `colab/runs`.
+- Colab job `note-edit-span`, bản ghi ở `colab/runs`.
 
 ## Next steps
 1. `RAMGATE_OK=1 .venv/bin/python bench/run_remote.py`, rồi `bench/table.py > results/table.txt`, sửa bảng trong README.
