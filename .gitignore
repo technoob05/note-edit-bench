@@ -4,3 +4,10 @@ build/
 __pycache__/
 .venv/
 *.sf2
+cpp/onnxruntime*/
+cpp/pn
+cpp/synth
+*.onnx
+colab/in/
+colab/out/
+runs/

@@ -1,0 +1,584 @@
+{
+ "nothing|mute|own": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|mute|band": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|mute|drums": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|mute_spec|own": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|mute_spec|band": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|mute_spec|drums": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|by_mute|own": [
+  50.1,
+  [
+   46.9,
+   52.5
+  ],
+  24
+ ],
+ "nothing|by_mute|band": [
+  47.3,
+  [
+   46.4,
+   49.3
+  ],
+  24
+ ],
+ "nothing|by_mute|drums": [
+  46.4,
+  [
+   46.0,
+   47.8
+  ],
+  24
+ ],
+ "nothing|up2_spec|own": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|up2_spec|band": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|up2_spec|drums": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ],
+  24
+ ],
+ "nothing|by_up2|own": [
+  48.1,
+  [
+   46.7,
+   51.1
+  ],
+  24
+ ],
+ "nothing|by_up2|band": [
+  45.4,
+  [
+   44.3,
+   47.4
+  ],
+  24
+ ],
+ "nothing|by_up2|drums": [
+  45.7,
+  [
+   44.1,
+   46.9
+  ],
+  24
+ ],
+ "oracle|mute|own": [
+  215.6,
+  [
+   213.8,
+   216.6
+  ],
+  24
+ ],
+ "oracle|mute|band": [
+  215.6,
+  [
+   213.8,
+   216.6
+  ],
+  24
+ ],
+ "oracle|mute|drums": [
+  215.6,
+  [
+   213.8,
+   216.6
+  ],
+  24
+ ],
+ "oracle|mute_spec|own": [
+  188.7,
+  [
+   187.7,
+   191.1
+  ],
+  24
+ ],
+ "oracle|mute_spec|band": [
+  188.5,
+  [
+   187.1,
+   190.3
+  ],
+  24
+ ],
+ "oracle|mute_spec|drums": [
+  188.4,
+  [
+   187.0,
+   190.2
+  ],
+  24
+ ],
+ "oracle|by_mute|own": [
+  201.9,
+  [
+   201.3,
+   202.5
+  ],
+  24
+ ],
+ "oracle|by_mute|band": [
+  207.8,
+  [
+   207.2,
+   208.5
+  ],
+  24
+ ],
+ "oracle|by_mute|drums": [
+  208.1,
+  [
+   207.6,
+   208.9
+  ],
+  24
+ ],
+ "oracle|up2_spec|own": [
+  190.0,
+  [
+   188.2,
+   190.8
+  ],
+  24
+ ],
+ "oracle|up2_spec|band": [
+  189.4,
+  [
+   187.8,
+   190.5
+  ],
+  24
+ ],
+ "oracle|up2_spec|drums": [
+  189.6,
+  [
+   187.8,
+   190.4
+  ],
+  24
+ ],
+ "oracle|by_up2|own": [
+  201.9,
+  [
+   201.2,
+   202.5
+  ],
+  24
+ ],
+ "oracle|by_up2|band": [
+  207.7,
+  [
+   207.1,
+   208.5
+  ],
+  24
+ ],
+ "oracle|by_up2|drums": [
+  208.1,
+  [
+   207.5,
+   208.8
+  ],
+  24
+ ],
+ "mask|mute|own": [
+  12.5,
+  [
+   11.2,
+   13.2
+  ],
+  24
+ ],
+ "mask|mute|band": [
+  4.8,
+  [
+   4.2,
+   5.6
+  ],
+  24
+ ],
+ "mask|mute|drums": [
+  4.4,
+  [
+   3.8,
+   5.3
+  ],
+  24
+ ],
+ "mask|mute_spec|own": [
+  14.0,
+  [
+   11.4,
+   14.8
+  ],
+  24
+ ],
+ "mask|mute_spec|band": [
+  5.9,
+  [
+   5.0,
+   8.3
+  ],
+  24
+ ],
+ "mask|mute_spec|drums": [
+  5.3,
+  [
+   4.2,
+   7.3
+  ],
+  24
+ ],
+ "mask|by_mute|own": [
+  36.2,
+  [
+   30.9,
+   37.8
+  ],
+  24
+ ],
+ "mask|by_mute|band": [
+  34.1,
+  [
+   32.2,
+   36.3
+  ],
+  24
+ ],
+ "mask|by_mute|drums": [
+  33.4,
+  [
+   31.4,
+   35.2
+  ],
+  24
+ ],
+ "mask|drop": [
+  6.9,
+  [
+   6.2,
+   9.0
+  ]
+ ],
+ "mask|melody": 9.1,
+ "mask|chord": 3.6,
+ "mask|octave": 3.4,
+ "pitchnet_score|mute|own": [
+  14.6,
+  [
+   13.7,
+   16.4
+  ],
+  24
+ ],
+ "pitchnet_score|mute|band": [
+  5.9,
+  [
+   4.8,
+   7.9
+  ],
+  24
+ ],
+ "pitchnet_score|mute|drums": [
+  4.7,
+  [
+   4.2,
+   4.9
+  ],
+  24
+ ],
+ "pitchnet_score|mute_spec|own": [
+  15.8,
+  [
+   14.6,
+   18.4
+  ],
+  24
+ ],
+ "pitchnet_score|mute_spec|band": [
+  7.4,
+  [
+   5.2,
+   9.4
+  ],
+  24
+ ],
+ "pitchnet_score|mute_spec|drums": [
+  5.0,
+  [
+   4.0,
+   6.1
+  ],
+  24
+ ],
+ "pitchnet_score|by_mute|own": [
+  37.6,
+  [
+   31.6,
+   41.3
+  ],
+  24
+ ],
+ "pitchnet_score|by_mute|band": [
+  36.1,
+  [
+   33.6,
+   38.0
+  ],
+  24
+ ],
+ "pitchnet_score|by_mute|drums": [
+  32.5,
+  [
+   29.6,
+   34.4
+  ],
+  24
+ ],
+ "pitchnet_score|up2_spec|own": [
+  8.5,
+  [
+   7.4,
+   12.4
+  ],
+  24
+ ],
+ "pitchnet_score|up2_spec|band": [
+  3.1,
+  [
+   2.0,
+   5.9
+  ],
+  24
+ ],
+ "pitchnet_score|up2_spec|drums": [
+  2.6,
+  [
+   1.6,
+   4.2
+  ],
+  24
+ ],
+ "pitchnet_score|by_up2|own": [
+  37.2,
+  [
+   30.7,
+   41.1
+  ],
+  24
+ ],
+ "pitchnet_score|by_up2|band": [
+  34.4,
+  [
+   31.6,
+   36.8
+  ],
+  24
+ ],
+ "pitchnet_score|by_up2|drums": [
+  33.7,
+  [
+   32.0,
+   34.8
+  ],
+  24
+ ],
+ "pitchnet_score|drop": [
+  10.3,
+  [
+   9.0,
+   12.5
+  ]
+ ],
+ "pitchnet_score|melody": 9.3,
+ "pitchnet_score|chord": 4.3,
+ "pitchnet_score|octave": 3.0,
+ "pitchnet_auto|mute|own": [
+  9.4,
+  [
+   3.7,
+   14.4
+  ],
+  24
+ ],
+ "pitchnet_auto|mute|band": [
+  -0.0,
+  [
+   -0.3,
+   -0.0
+  ],
+  24
+ ],
+ "pitchnet_auto|mute|drums": [
+  -0.1,
+  [
+   -1.4,
+   -0.0
+  ],
+  24
+ ],
+ "pitchnet_auto|mute_spec|own": [
+  10.5,
+  [
+   3.2,
+   16.3
+  ],
+  24
+ ],
+ "pitchnet_auto|mute_spec|band": [
+  -0.0,
+  [
+   -0.5,
+   0.0
+  ],
+  24
+ ],
+ "pitchnet_auto|mute_spec|drums": [
+  -0.4,
+  [
+   -2.1,
+   0.0
+  ],
+  24
+ ],
+ "pitchnet_auto|by_mute|own": [
+  38.5,
+  [
+   22.9,
+   43.2
+  ],
+  24
+ ],
+ "pitchnet_auto|by_mute|band": [
+  25.9,
+  [
+   19.3,
+   45.1
+  ],
+  24
+ ],
+ "pitchnet_auto|by_mute|drums": [
+  20.7,
+  [
+   18.3,
+   45.2
+  ],
+  24
+ ],
+ "pitchnet_auto|up2_spec|own": [
+  3.3,
+  [
+   2.2,
+   6.1
+  ],
+  24
+ ],
+ "pitchnet_auto|up2_spec|band": [
+  -0.0,
+  [
+   -1.5,
+   -0.0
+  ],
+  24
+ ],
+ "pitchnet_auto|up2_spec|drums": [
+  -0.7,
+  [
+   -3.3,
+   -0.0
+  ],
+  24
+ ],
+ "pitchnet_auto|by_up2|own": [
+  36.9,
+  [
+   25.9,
+   40.5
+  ],
+  24
+ ],
+ "pitchnet_auto|by_up2|band": [
+  24.5,
+  [
+   19.5,
+   42.3
+  ],
+  24
+ ],
+ "pitchnet_auto|by_up2|drums": [
+  19.7,
+  [
+   16.8,
+   40.6
+  ],
+  24
+ ],
+ "pitchnet_auto|drop": [
+  11.0,
+  [
+   5.1,
+   15.9
+  ]
+ ],
+ "pitchnet_auto|melody": -0.0,
+ "pitchnet_auto|chord": -0.1,
+ "pitchnet_auto|octave": -3.6
+}
