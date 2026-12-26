@@ -60,6 +60,7 @@ The rules were fixed in `PLAN_2.md` before these numbers.
 |---|---|---|---|
 | Simple mask, told the note | 11.2 | 5.1 | 4.9 |
 | PitchNet engine, told the note | 11.5 | 4.5 | 4.0 [3.0, 7.0] |
+| NoteSep, told the note (rounded to whole semitones) | NS1 | NS2 | NS3 |
 | PitchNet, finds notes itself | 11.5 | 0.7 | 0.0 |
 
 **Songs.** Five songs from Suno (v3) and five from Udio, from public datasets. PitchNet found the notes itself and raised 30 of them by 3 semitones. An edit counts only when the detector and a plain spectrum check both see the new note arrive and the old one leave.
@@ -113,7 +114,8 @@ People already work this way by hand: [this producer](https://www.youtube.com/wa
 
 ```bash
 python -m venv .venv && .venv/bin/pip install numpy scipy soundfile mido
-python bench/make.py        # compose the pieces, needs GeneralUser.sf2 and the compiled cpp/synth
+cpp/build.sh                # fetch PitchNet, onnxruntime and the sound font, then compile
+python bench/make.py        # compose the pieces
 python bench/run_local.py   # PitchNet engine, needs cpp/pn
 python bench/run_remote.py  # score the files made on a GPU by colab/main.py
 python bench/table.py

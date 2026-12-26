@@ -19,3 +19,6 @@ STATE.md
 CLAUDE.md
 runs.log
 colab/in_demo/
+colab_ace/out/
+colab_ace/runs/
+cpp/PitchNet/
