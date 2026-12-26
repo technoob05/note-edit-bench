@@ -1,8 +1,26 @@
 # note-edit-bench
 
-When you edit one note inside a finished song, does that note change, and does everything else stay the same?
+**Your AI song is perfect, except for one note. Can you fix only that note?**
 
-This is a small screening test for tools that promise to do it. Every test piece is composed by our own code and each note is rendered alone, so the correct answer is known to the sample. The rules were fixed in `PLAN.md` before the first number.
+Tools say yes. We measured it, on songs where the correct answer is known, and on real songs from Suno and Udio.
+
+![Error left after removing one note, and how many edits worked in real AI songs](assets/result.svg)
+
+**What we learned**
+
+1. When the instrument plays alone, one note comes out almost cleanly. With a band and drums around it, about a third of the note's energy stays as error.
+2. Split the song into stems first, then edit. In old Suno and Udio songs that worked in 17 of 30 places instead of 13.
+3. No open tool we tried removes one note cleanly from a full mix yet. If you build one, this test is ready for it.
+
+**Try it on your own song, free**
+
+1. Split it: `pip install demucs && demucs song.wav`
+2. Open the stem with the wrong note in [PitchNet](https://github.com/SessionLoops/PitchNet) and move the note.
+3. Put the stems back together and compare with the original by ear.
+
+---
+
+This is a small screening test for tools that promise to do it. Every test piece is composed by our own code and each note is rendered alone, so the correct answer is known to the sample. The rules were fixed in [PLAN.md](PLAN.md) before the first number.
 
 ## What is tested
 
@@ -53,6 +71,29 @@ The rules were fixed in `PLAN_2.md` before these numbers.
 
 The plan was 40 edits. Some songs had fewer than four notes that fit the rule, and one rap song had none. These counts do not say how clean the result sounds.
 
+## Split first, then edit
+
+The rules were fixed in [PLAN_3.md](PLAN_3.md) before these numbers. Demucs splits the song, PitchNet edits the note in the stem that holds it, and the stems are added back together.
+
+| 30 notes in old Suno and Udio songs | Edit directly | Split first |
+|---|---|---|
+| Suno | 7 of 17 | 8 of 17 |
+| Udio | 6 of 13 | 9 of 13 |
+
+Splitting won four extra places and lost none. The sample is small.
+
+Where the correct answer is known, in the mix with band and drums (mute gain in dB, median):
+
+| | Edit directly | Split first | Paired gain |
+|---|---|---|---|
+| PitchNet finds the note itself, 32 notes | 0.0 | 3.0 | 1.4 [0.0, 3.3] |
+| of these, 8 sung notes | 0.0 | 5.3 | 4.5 [0.5, 9.1] |
+| PitchNet is told the note, 32 notes (added later, not in the plan) | 4.5 | 5.3 | 0.8 [0.6, 1.2] |
+
+So splitting helps a little, most for singing. The first interval only just clears zero, and every median is still far from the 10 dB we call good enough.
+
+People already work this way by hand: [this producer](https://www.youtube.com/watch?v=l4TP-HGJ4-0) (Japanese) splits a Suno song into stems and repairs the clashing chord notes in Melodyne.
+
 ## Listening test
 
 `listen/nghe-thu.html` is one page to send to people (in Vietnamese). They hear the correct edit, then rate three hidden versions: the correct one, PitchNet and NoteSep. It sends nothing; each person copies a line of results back. `listen/build.py` makes it.
@@ -76,8 +117,15 @@ python bench/make.py        # compose the pieces, needs GeneralUser.sf2 and the 
 python bench/run_local.py   # PitchNet engine, needs cpp/pn
 python bench/run_remote.py  # score the files made on a GPU by colab/main.py
 python bench/table.py
+python bench/split.py known  # split first, needs the stems made by colab/main_split.py
+python bench/split.py songs
+python bench/figure.py
 ```
 
-`cpp/pn.cpp` and `cpp/demo.cpp` link against PitchNet, which is under AGPL-3.0.
+## Licence and credits
+
+The code is under [AGPL-3.0](LICENSE), because `cpp/pn.cpp` and `cpp/demo.cpp` link against PitchNet, which uses that licence. `cpp/tsf.h` is TinySoundFont (MIT, its own notice is in the file).
+
+Tools measured: [PitchNet](https://github.com/SessionLoops/PitchNet), [NoteSep](https://github.com/ben2002chou/notesep), [SpanSynth-Edit](https://github.com/mimbres/spansynth-edit), [Demucs](https://github.com/adefossez/demucs). The Suno and Udio songs and the VocalSet recordings are not in this repository; `bench/fetch.py` gets them from their public sources.
 
 The date written in `PLAN.md` is one day ahead of the real one (25 December 2026). The commit time is correct.
