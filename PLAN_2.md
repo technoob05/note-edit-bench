@@ -18,3 +18,5 @@
 
 ## C. New Suno songs (added 26 December 2026, after A and B were scored, before any song was made)
 A free Suno account, whatever model it offers. Four requests, every song they return is used: (1) the instrumental style Suno proposes on its own, (2) a slow Vietnamese piano ballad with a female singer, (3) a jazz piano trio, instrumental, (4) an upbeat pop song with a male singer. Same seconds, same rule for choosing notes, same two judges as B. B gave 30 edits and not 40, because some songs had fewer than four notes that fit the rule; the same will be done here.
+
+Stopped the same day: the free Suno plan lists "No monthly song downloads", so there is no permitted way to get the audio. One song had been made and was not scored. C needs a paid plan with downloads.

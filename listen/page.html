@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nghe thử: bản nào sửa nốt sạch hơn?</title>
+<style>
+:root{--ink:#2a100c;--paper:#fff3d6;--red:#c93522;--gold:#ffb02e;--wall:#5a2115}
+*{box-sizing:border-box}body{margin:0;background:var(--wall);color:var(--ink);font:18px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+header{height:56px;background:repeating-linear-gradient(90deg,var(--red) 0 56px,var(--paper) 56px 112px);border-bottom:4px solid var(--ink)}
+main{max-width:640px;margin:20px auto;padding:0 16px 60px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:22px}
+h1{font-size:26px;line-height:1.25;margin:0 0 10px}p{margin:0 0 12px}
+button{font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:10px;padding:12px 16px;background:#fff;color:var(--ink);cursor:pointer;min-height:48px}
+button:focus-visible,input:focus-visible{outline:4px solid #2470c8;outline-offset:2px}
+button.on{background:var(--gold)}button.go{background:var(--gold);width:100%;margin-top:16px}button:disabled{opacity:.45;cursor:default}
+.row{border-top:2px solid #d9bd8c;padding:14px 0 6px}.row label{display:block;font-size:16px;margin:8px 0 2px}
+input[type=range]{width:100%;height:36px;accent-color:var(--red)}.ends{display:flex;justify-content:space-between;font-size:15px}
+#ref{margin-bottom:14px}textarea{width:100%;height:120px;font:15px/1.4 ui-monospace,monospace;border:3px solid var(--ink);border-radius:10px;padding:10px;background:#fff}
+.step{font-weight:700;margin-bottom:8px}
+</style></head><body><header></header><main><div class="card" id="a"></div></main>
+<script>
+const S=/*DATA*/,A=document.getElementById("a"),R=[];let n=-1,au=null,btn=null;
+const mix=x=>{x=[...x];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const order=mix(S.map((_,i)=>i));
+const stop=()=>{if(au){au.pause();au=null}if(btn){btn.classList.remove("on");btn=null}};
+const play=(b,src,done)=>{const same=btn===b;stop();if(same)return;au=new Audio(src);btn=b;b.classList.add("on");au.play();au.onended=stop;done&&done()};
+function intro(){A.innerHTML=`<h1>Bản nào sửa nốt sạch hơn?</h1><p>Có ${S.length} đoạn nhạc ngắn. Mỗi đoạn có một bản mẫu, trong đó một nốt đã được đổi đúng cách.</p><p>Bạn nghe bản mẫu, rồi chấm ba bản A, B, C xem bản nào nghe giống bản mẫu tới đâu.</p><p>Nên đeo tai nghe. Mất khoảng 5 phút. Trang này không gửi gì đi, cuối bài bạn tự chép kết quả.</p><button class="go">Bắt đầu</button>`;A.querySelector(".go").onclick=next}
+function next(){stop();n++;if(n>=S.length)return end();const s=S[order[n]],v=mix(Object.keys(s.v)),heard=new Set,set=new Set;
+A.innerHTML=`<div class="step">Đoạn ${n+1} trên ${S.length}</div><button id="ref">Nghe bản mẫu</button>`+v.map((k,i)=>`<div class="row"><button data-i="${i}">Nghe bản ${"ABC"[i]}</button><label for="r${i}">Bản ${"ABC"[i]} giống bản mẫu tới đâu?</label><input type="range" id="r${i}" min="0" max="100" value="50"><div class="ends"><span>hỏng hẳn</span><span>y như bản mẫu</span></div></div>`).join("")+`<button class="go" disabled>Tiếp</button>`;
+const go=A.querySelector(".go"),ok=()=>go.disabled=!(heard.size===4&&set.size===3);
+A.querySelector("#ref").onclick=e=>play(e.target,s.ref,()=>{heard.add("r");ok()});
+A.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(b,s.v[v[b.dataset.i]],()=>{heard.add(b.dataset.i);ok()}));
+v.forEach((k,i)=>A.querySelector("#r"+i).oninput=()=>{set.add(i);ok()});
+go.onclick=()=>{v.forEach((k,i)=>R.push(s.id+"."+k+"="+A.querySelector("#r"+i).value));next()};scrollTo(0,0)}
+function end(){A.innerHTML=`<h1>Xong rồi, cảm ơn bạn</h1><p>Bạn chép dòng dưới đây rồi gửi lại cho người đưa bạn trang này.</p><textarea readonly></textarea><button class="go">Chép kết quả</button>`;const t=A.querySelector("textarea");t.value="NGHE1 "+R.sort().join(" ");A.querySelector(".go").onclick=e=>{t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand("copy")).then(()=>e.target.textContent="Đã chép")}}
+intro();
+</script></body></html>

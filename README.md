@@ -32,9 +32,35 @@ NoteSep loses 9.0 dB [7.0, 11.5] in the same comparison.
 
 SpanSynth-Edit is not in this table. It leaves the music outside the edited span almost untouched, but makes all the sound inside that span again, so a sample by sample score is unfair to it. The fairer score compares spectra. For removing a note it gives 4.1 dB with the instrument alone, -6.6 dB in the band and -7.4 dB with drums. On the same score PitchNet gets 15.8, 7.4 and 5.0, and NoteSep 16.6, 7.8 and 5.9. A negative number means the result is further from the correct answer than the unedited song. It does not say how good the new sound is to hear.
 
+## Singing, and songs from Suno and Udio
+
+The rules were fixed in `PLAN_2.md` before these numbers.
+
+**Singing.** Eight real sung arpeggios (VocalSet, CC BY 4.0) replace the lead in the same pieces, and one sung note is removed. Mute gain in dB, median of 8 notes:
+
+| System | Singing alone | Band | Band and drums |
+|---|---|---|---|
+| Simple mask, told the note | 11.2 | 5.1 | 4.9 |
+| PitchNet engine, told the note | 11.5 | 4.5 | 4.0 [3.0, 7.0] |
+| PitchNet, finds notes itself | 11.5 | 0.7 | 0.0 |
+
+**Songs.** Five songs from Suno (v3) and five from Udio, from public datasets. PitchNet found the notes itself and raised 30 of them by 3 semitones. An edit counts only when the detector and a plain spectrum check both see the new note arrive and the old one leave.
+
+| Source | Edits that worked |
+|---|---|
+| Suno | 7 of 17 |
+| Udio | 6 of 13 |
+
+The plan was 40 edits. Some songs had fewer than four notes that fit the rule, and one rap song had none. These counts do not say how clean the result sounds.
+
+## Listening test
+
+`listen/nghe-thu.html` is one page to send to people (in Vietnamese). They hear the correct edit, then rate three hidden versions: the correct one, PitchNet and NoteSep. It sends nothing; each person copies a line of results back. `listen/build.py` makes it.
+
 ## What this does not show
 
-- No singing, no commercial recordings, no songs from Suno or Udio.
+- No commercial recordings, and no songs from new versions of Suno. The free Suno plan has no downloads, and Udio has switched downloads off.
+- The sung part has only 8 notes, so its numbers are wide, and the band is not in the key of the singer.
 - One SoundFont made all the sounds. Real mixes with reverb and mastering may behave differently.
 - In the band and drum mixes, 18 of the 24 targets have another note one or two octaves away at the same moment. With the instrument alone, none has. Part of the loss comes from this.
 - PitchNet normally finds the notes itself. The rows marked `score` give it the correct position through a small adapter we wrote, so they show its separation engine and not its normal use.

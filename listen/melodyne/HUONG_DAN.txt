@@ -1,0 +1,8 @@
+Mở từng tệp trong Melodyne 5 Studio, chọn thuật toán Polyphonic, chỉ kéo đúng một nốt, rồi xuất WAV vào thư mục này.
+
+p1_melody_drums.wav: nốt A5, từ giây 5.05 tới 5.62, kéo lên B5. Xuất ra tên p1_melodyne.wav
+p2_melody_drums.wav: nốt F5, từ giây 4.77 tới 5.31, kéo lên G5. Xuất ra tên p2_melodyne.wav
+p3_melody_drums.wav: nốt F#4, từ giây 3.08 tới 3.36, kéo lên G#4. Xuất ra tên p3_melodyne.wav
+p4_melody_drums.wav: nốt F5, từ giây 5.44 tới 6.00, kéo lên G5. Xuất ra tên p4_melodyne.wav
+p5_melody_drums.wav: nốt G4, từ giây 3.73 tới 4.29, kéo lên A4. Xuất ra tên p5_melodyne.wav
+p6_melody_drums.wav: nốt A5, từ giây 5.35 tới 5.93, kéo lên B5. Xuất ra tên p6_melodyne.wav
