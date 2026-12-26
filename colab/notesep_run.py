@@ -1,6 +1,7 @@
 import json, sys, time
 from pathlib import Path
 import numpy as np
+import soundfile as sf
 from notesep import NoteSep
 I, O, k = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
 cases = json.loads((I / "cases.json").read_text())[k::12]
@@ -12,7 +13,8 @@ for c in cases:
         continue
     t = next(n for n in c["score"] if n["id"] == c["target"])
     w = max(0.0, t["start"] - 1.8)
-    sc = [{q: n[q] for q in ("id", "pitch", "start", "end")} for n in c["score"]]
+    T = sf.info(str(I / f"{c['name']}.flac")).duration
+    sc = [dict(id=n["id"], pitch=int(round(n["pitch"])), start=n["start"], end=min(n["end"], T)) for n in c["score"] if n["start"] < T - 0.05]
     b = model.separate(str(I / f"{c['name']}.flac"), sc, window_start=w, window_seconds=5.0)
     ids = [str(n["id"]) for n in b.notes]
     i = ids.index(c["target"])
