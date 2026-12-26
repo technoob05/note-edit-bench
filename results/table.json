@@ -710,5 +710,395 @@
  ],
  "pitchnet_guided|melody": 4.7,
  "pitchnet_guided|chord": -0.0,
- "pitchnet_guided|octave": -1.4
+ "pitchnet_guided|octave": -1.4,
+ "notesep|mute|own": [
+  13.9,
+  [
+   10.7,
+   15.9
+  ],
+  24
+ ],
+ "notesep|mute|band": [
+  5.6,
+  [
+   4.2,
+   7.6
+  ],
+  24
+ ],
+ "notesep|mute|drums": [
+  4.5,
+  [
+   3.6,
+   6.7
+  ],
+  24
+ ],
+ "notesep|mute_spec|own": [
+  16.6,
+  [
+   11.3,
+   17.4
+  ],
+  24
+ ],
+ "notesep|mute_spec|band": [
+  7.8,
+  [
+   5.0,
+   9.3
+  ],
+  24
+ ],
+ "notesep|mute_spec|drums": [
+  5.9,
+  [
+   4.0,
+   8.4
+  ],
+  24
+ ],
+ "notesep|by_mute|own": [
+  41.0,
+  [
+   32.3,
+   43.1
+  ],
+  24
+ ],
+ "notesep|by_mute|band": [
+  34.9,
+  [
+   31.9,
+   38.7
+  ],
+  24
+ ],
+ "notesep|by_mute|drums": [
+  32.4,
+  [
+   30.6,
+   34.9
+  ],
+  24
+ ],
+ "notesep|up2_spec|own": [
+  6.6,
+  [
+   4.4,
+   7.0
+  ],
+  24
+ ],
+ "notesep|up2_spec|band": [
+  3.5,
+  [
+   2.2,
+   4.6
+  ],
+  24
+ ],
+ "notesep|up2_spec|drums": [
+  2.9,
+  [
+   2.0,
+   3.9
+  ],
+  24
+ ],
+ "notesep|by_up2|own": [
+  38.1,
+  [
+   31.4,
+   40.4
+  ],
+  24
+ ],
+ "notesep|by_up2|band": [
+  34.0,
+  [
+   31.4,
+   37.3
+  ],
+  24
+ ],
+ "notesep|by_up2|drums": [
+  31.8,
+  [
+   30.4,
+   34.0
+  ],
+  24
+ ],
+ "notesep|drop": [
+  9.0,
+  [
+   7.0,
+   11.5
+  ]
+ ],
+ "notesep|melody": 8.2,
+ "notesep|chord": 3.5,
+ "notesep|octave": 4.0,
+ "notesep_sum|mute|own": [
+  11.8,
+  [
+   9.2,
+   15.0
+  ],
+  24
+ ],
+ "notesep_sum|mute|band": [
+  2.9,
+  [
+   1.5,
+   4.4
+  ],
+  24
+ ],
+ "notesep_sum|mute|drums": [
+  2.4,
+  [
+   0.3,
+   3.3
+  ],
+  24
+ ],
+ "notesep_sum|mute_spec|own": [
+  17.3,
+  [
+   14.5,
+   18.2
+  ],
+  24
+ ],
+ "notesep_sum|mute_spec|band": [
+  7.8,
+  [
+   5.0,
+   9.4
+  ],
+  24
+ ],
+ "notesep_sum|mute_spec|drums": [
+  5.9,
+  [
+   4.0,
+   8.6
+  ],
+  24
+ ],
+ "notesep_sum|by_mute|own": [
+  37.7,
+  [
+   32.3,
+   42.9
+  ],
+  24
+ ],
+ "notesep_sum|by_mute|band": [
+  34.7,
+  [
+   31.9,
+   38.1
+  ],
+  24
+ ],
+ "notesep_sum|by_mute|drums": [
+  32.3,
+  [
+   30.6,
+   34.6
+  ],
+  24
+ ],
+ "notesep_sum|up2_spec|own": [
+  6.6,
+  [
+   4.6,
+   7.1
+  ],
+  24
+ ],
+ "notesep_sum|up2_spec|band": [
+  3.6,
+  [
+   2.2,
+   4.6
+  ],
+  24
+ ],
+ "notesep_sum|up2_spec|drums": [
+  3.0,
+  [
+   2.0,
+   3.9
+  ],
+  24
+ ],
+ "notesep_sum|by_up2|own": [
+  36.6,
+  [
+   31.4,
+   39.9
+  ],
+  24
+ ],
+ "notesep_sum|by_up2|band": [
+  33.9,
+  [
+   31.4,
+   37.0
+  ],
+  24
+ ],
+ "notesep_sum|by_up2|drums": [
+  31.8,
+  [
+   30.3,
+   33.8
+  ],
+  24
+ ],
+ "notesep_sum|drop": [
+  10.0,
+  [
+   8.1,
+   11.4
+  ]
+ ],
+ "notesep_sum|melody": 3.8,
+ "notesep_sum|chord": 0.2,
+ "notesep_sum|octave": 2.4,
+ "spansynth|mute|own": [
+  -6.8,
+  [
+   -8.5,
+   -5.1
+  ],
+  24
+ ],
+ "spansynth|mute|band": [
+  -14.0,
+  [
+   -15.5,
+   -12.7
+  ],
+  24
+ ],
+ "spansynth|mute|drums": [
+  -14.5,
+  [
+   -16.1,
+   -13.2
+  ],
+  24
+ ],
+ "spansynth|mute_spec|own": [
+  4.1,
+  [
+   3.5,
+   5.5
+  ],
+  24
+ ],
+ "spansynth|mute_spec|band": [
+  -6.6,
+  [
+   -7.6,
+   -4.5
+  ],
+  24
+ ],
+ "spansynth|mute_spec|drums": [
+  -7.4,
+  [
+   -8.4,
+   -4.2
+  ],
+  24
+ ],
+ "spansynth|by_mute|own": [
+  17.5,
+  [
+   16.4,
+   18.6
+  ],
+  24
+ ],
+ "spansynth|by_mute|band": [
+  15.0,
+  [
+   13.3,
+   15.6
+  ],
+  24
+ ],
+ "spansynth|by_mute|drums": [
+  15.0,
+  [
+   14.3,
+   15.5
+  ],
+  24
+ ],
+ "spansynth|up2_spec|own": [
+  3.3,
+  [
+   1.3,
+   4.6
+  ],
+  24
+ ],
+ "spansynth|up2_spec|band": [
+  -5.4,
+  [
+   -7.5,
+   -3.8
+  ],
+  24
+ ],
+ "spansynth|up2_spec|drums": [
+  -5.8,
+  [
+   -7.6,
+   -3.6
+  ],
+  24
+ ],
+ "spansynth|by_up2|own": [
+  17.2,
+  [
+   16.2,
+   18.6
+  ],
+  24
+ ],
+ "spansynth|by_up2|band": [
+  15.3,
+  [
+   13.7,
+   15.7
+  ],
+  24
+ ],
+ "spansynth|by_up2|drums": [
+  15.1,
+  [
+   14.5,
+   15.8
+  ],
+  24
+ ],
+ "spansynth|drop": [
+  7.7,
+  [
+   6.9,
+   8.8
+  ]
+ ],
+ "spansynth|melody": -14.2,
+ "spansynth|chord": -17.9,
+ "spansynth|octave": -11.9
 }

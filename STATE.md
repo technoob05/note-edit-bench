@@ -1,14 +1,14 @@
 # STATE
 
 ## Now
-2026-12-25: PitchNet và NoteSep xong 72/72, gần bằng nhau. SpanSynth-Edit mới có 43/72 (29 tệp cuối không kịp tải về), đang chạy lại bằng `colab/main_span.py`.
+2026-12-25: PitchNet, NoteSep và SpanSynth-Edit đều xong 72/72. PitchNet và NoteSep gần bằng nhau; SpanSynth-Edit làm lại cả đoạn nên chấm bằng phổ, trong README.
 Phim dùng số PitchNet: `active/content-pipeline/content/vot-mot-not`.
 
 ## Running jobs
-- Colab job `note-edit-span`, bản ghi ở `colab/runs`.
+- Không có.
 
 ## Next steps
-1. `RAMGATE_OK=1 .venv/bin/python bench/run_remote.py`, rồi `bench/table.py > results/table.txt`, sửa bảng trong README.
+1. Xong: chấm đủ ba công cụ.
 2. Thêm giọng hát và bài từ Suno, Udio (cần Minh tạo vài bài).
 3. Cho 10 người nghe chấm trước và sau.
 4. Chỉ nghĩ phương pháp mới khi thấy lỗi lặp lại: ứng viên hiện tại là nốt có bạn quãng tám và bản phối có trống.

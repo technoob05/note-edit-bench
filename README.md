@@ -30,7 +30,7 @@ By the rule fixed in advance, removing one note from a full mix is not solved he
 
 NoteSep loses 9.0 dB [7.0, 11.5] in the same comparison.
 
-SpanSynth-Edit is not in this table. It leaves the music outside the edited span almost untouched, but makes all the sound inside that span again, so a sample by sample score is unfair to it. 43 of 72 cases are scored so far, in `results/table.txt`; the rest are being run again because their files were not downloaded.
+SpanSynth-Edit is not in this table. It leaves the music outside the edited span almost untouched, but makes all the sound inside that span again, so a sample by sample score is unfair to it. The fairer score compares spectra. For removing a note it gives 4.1 dB with the instrument alone, -6.6 dB in the band and -7.4 dB with drums. On the same score PitchNet gets 15.8, 7.4 and 5.0, and NoteSep 16.6, 7.8 and 5.9. A negative number means the result is further from the correct answer than the unedited song. It does not say how good the new sound is to hear.
 
 ## What this does not show
 
