@@ -8,10 +8,10 @@ We measured it with open tools, on music where the correct answer is known and o
 
 **What we learned**
 
-1. When one instrument plays alone, and the tool is told which note to remove, about 3.5 % of the note's energy stays as error. With a band and drums around it, about a third stays.
-2. When the tool must find the note itself in the full mix, the typical result is no better than leaving the song alone.
-3. Splitting the song into stems before editing did not clearly help. In old Suno and Udio songs it worked in 17 of 30 places, against 13 without splitting. In four new songs from an open generator, both ways worked in 6 of 16. Try both and keep the one that sounds better.
-4. No open tool we tried reaches our 10 dB line (a tenth of the note's energy left) for a typical note in a full mix. If you build one, this test is ready for it.
+1. When one instrument plays alone and PitchNet is told which note to remove, about 3.5 % of the error is left (median). With a band and drums around it, about a third is left.
+2. When PitchNet must find the note itself in our full mix and removes it directly, the median result is no better than leaving the song alone.
+3. Splitting the song into stems before editing did not clearly help. In old Suno and Udio songs, 17 of 30 edits passed both of our pitch checks, against 13 without splitting. In four new songs from an open generator, both ways passed in 6 of 16. Try both and keep the one that sounds better.
+4. No open tool we tried reaches our 10 dB line (a tenth of the error left) as a median in the full mix with drums. If you build one, this test is ready for it.
 
 **Try it on your own song, free**
 
@@ -21,7 +21,7 @@ We measured it with open tools, on music where the correct answer is known and o
 
 ---
 
-This is a small screening test for tools that promise to do it. Every test piece is composed by our own code and each note is rendered alone, so the correct answer is known to the sample. The rules were fixed in [PLAN.md](PLAN.md) before the first number.
+This is a small screening test for tools that promise to do it. In the main test, our own code composes the pieces and renders each note alone, so we can build the exact correct answer for every edit. The rules were fixed in [PLAN.md](PLAN.md) before the first number.
 
 ## What is tested
 
@@ -29,7 +29,7 @@ This is a small screening test for tools that promise to do it. Every test piece
 - Each target is heard three ways: its instrument alone (`own`), all pitched instruments (`band`), and the band with drums (`drums`). That gives 72 cases.
 - Two edits: remove the note (`mute`), and raise it by two semitones (`up2`).
 
-The main score is the mute gain. 0 dB means the result is no better than leaving the song alone. 10 dB means one tenth of the note's energy remains as error.
+The main score is the mute gain: how much closer the edit is to the correct answer than the unedited song. 0 dB means no closer. 10 dB means one tenth of the error is left.
 
 ## Results
 
@@ -45,11 +45,11 @@ Mute gain in dB, median of 24 notes, higher is better.
 | NoteSep, told the note | 13.9 | 5.6 | 4.5 |
 | PitchNet, finds notes itself | 12.3 | 0.1 | 0.0 |
 
-By the rule fixed in advance, removing one note from a full mix is not solved here: no system reaches 10 dB with drums. The simple mask is close behind PitchNet in the full mix: the paired difference is only 0.3 dB. PitchNet loses 10.3 dB [9.0, 12.5] between the instrument alone and the band with drums.
+By the rule fixed in advance, removing one note from a full mix is not solved here: no system reaches 10 dB with drums. With drums, the simple mask is close behind PitchNet: 4.4 against 4.7 dB. PitchNet loses 10.3 dB [9.0, 12.5] between the instrument alone and the band with drums.
 
 NoteSep loses 9.0 dB [7.0, 11.5] in the same comparison.
 
-SpanSynth-Edit is not in this table. It leaves the music outside the edited span almost untouched, but makes all the sound inside that span again, so a sample by sample score is unfair to it. The fairer score compares spectra. For removing a note it gives 4.1 dB with the instrument alone, -6.6 dB in the band and -7.4 dB with drums. On the same score PitchNet gets 15.8, 7.4 and 5.0, and NoteSep 16.6, 7.8 and 5.9. A negative number means the result is further from the correct answer than the unedited song. It does not say how good the new sound is to hear.
+SpanSynth-Edit is not in this table. It makes all the sound inside the edited span again, so its waveform differs even when the notes are right. For it we compare spectra instead. For removing a note it gives 4.1 dB with the instrument alone, -6.6 dB in the band and -7.4 dB with drums. On the same score PitchNet gets 15.8, 7.4 and 5.0, and NoteSep 16.6, 7.8 and 5.9. A negative number means the result is further from the correct answer than the unedited song. It does not say how good the new sound is to hear.
 
 ## Singing, and songs from Suno and Udio
 
@@ -109,31 +109,45 @@ Where the correct answer is known, in the mix with band and drums (mute gain in 
 | Its second detection mode (`guided`), 32 notes | 0.0 | 3.0 | 1.2 [0.0, 3.6] |
 | Told the note, 32 notes | 4.5 | 5.3 | 0.8 [0.6, 1.1] |
 
-Our rule was that the first interval must be above zero before we say "splitting helps". It touches zero, so by our own rule that is **not shown yet**. The intervals resample the 8 pieces; a sung case counts with the piece it was made from. The stem is chosen with the known pitch and time of the note, as a person who hears the wrong note would do. Most sung notes gained more, but 8 notes are few.
+Our rule was that the first interval must be above zero before we say "splitting helps". It touches zero, so by our own rule that is **not shown yet**. The intervals resample the 8 pieces; a sung case counts with the piece it was made from. The stem is chosen with the known pitch and time of the note in every row, also when PitchNet finds the note itself. The 8 sung notes have a median gain of 4.5 dB, but 8 notes are few.
 
 People already work this way by hand: [this producer](https://www.youtube.com/watch?v=l4TP-HGJ4-0) (Japanese) splits a Suno song into stems and repairs the clashing chord notes in Melodyne.
 
-## Listening test
+## Would a listener notice?
 
-`listen/nghe-thu.html` is one page to send to people (in Vietnamese). They hear the correct edit, then rate three hidden versions: the correct one, PitchNet and NoteSep. It sends nothing; each person copies a line of results back. `listen/build.py` makes it.
+No people rated the sound. Instead, `bench/hear.py` uses a simple model of hearing: a loud sound hides a quiet error near it. It counts how much of the time around the note has an error that the model says is loud enough to hear. The rules and the three controls are in [PLAN_5.md](PLAN_5.md). The quiet-noise control failed in the first run, because its noise also filled the silent parts. We shaped that noise frame by frame, left the hearing model as it was, and all three controls passed.
+
+Median share of the time that the model flags an audible error, 24 notes with band and drums, lower is better. In brackets: notes flagged for at most 5 % of the time. We chose that limit; no listener has confirmed it.
+
+| System | Remove the note | Raise it by two semitones |
+|---|---|---|
+| Do nothing | 68 % (1 of 24) | 49 % (0 of 24) |
+| PitchNet, told the note | 37 % (0 of 24) | 48 % (0 of 24) |
+| PitchNet, finds notes itself | 49 % (1 of 24) | 51 % (0 of 24) |
+| NoteSep, told the note | 41 % (6 of 24) | 45 % (0 of 24) |
+
+For removing a note, the flagged time falls from 68 % to between 37 and 49 %. For raising a note it stays between 45 and 51 %, about the same as the unedited song (49 %). SpanSynth-Edit gets 100 % in both columns. That is expected, because it plays the whole span again and the model compares with one exact answer, so do not read it as "sounds bad". An audible difference is also not always an ugly one.
+
+The full table is in [results_hear/table.txt](results_hear/table.txt). `listen/nghe-thu.html` (in Vietnamese) lets you hear some of the edits yourself. `listen/build.py` makes it.
 
 ## What this does not show
 
-- No commercial recordings, and no songs from new versions of Suno. The free Suno plan has no downloads, and Udio has switched downloads off.
-- The sung part has only 8 notes, so its numbers are wide, and the band is not in the key of the singer.
-- One SoundFont made all the sounds. Real mixes with reverb and mastering may behave differently.
+- No commercial recordings, and no songs from new versions of Suno. The Suno and Udio songs come from public datasets.
+- The sung part has only 8 notes, so its intervals are wide, and the band can be in a different key from the singer.
+- One SoundFont made all the instruments in our own pieces. Real mixes with reverb and mastering may behave differently.
 - In the band and drum mixes, 18 of the 24 targets have another note one or two octaves away at the same moment. With the instrument alone, none has. This may explain part of the loss; we did not test it separately.
 - PitchNet normally finds the notes itself. The rows marked "told the note" (`score` in the files) give it the correct position through a small adapter we wrote, so they show its separation engine and not its normal use.
 - NoteSep received a 5 second window around the note, because a longer one did not fit in the memory of the machine.
 - The note detector that judges the song edits is the one PitchNet uses, and we only chose notes it could find. The spectrum check is separate, but it also picks the stem. These are checks of the pitch and not of the sound.
 - The third test reuses notes from the first two. Fresh songs are the next step.
-- No person has rated the sound. The scores do not say how disturbing an error is to hear.
-- Melodyne is a paid program and was not run.
+- No person has rated the sound. The listening check is a computed estimate, and it is not a full PEAQ test. It does not say how disturbing an error is.
+- Melodyne, a paid program, has no result here yet. The six clips and the rules are fixed in [PLAN_5.md](PLAN_5.md), and `bench/melodyne.py` scores the exports.
 
 ## Run it
 
 ```bash
-python -m venv .venv && .venv/bin/pip install numpy scipy soundfile mido
+python -m venv .venv && source .venv/bin/activate
+pip install numpy scipy soundfile mido
 cpp/build.sh                # fetch PitchNet, onnxruntime and the sound font, then compile
 python bench/make.py        # compose the pieces
 python bench/run_local.py   # PitchNet engine, needs cpp/pn
@@ -142,6 +156,8 @@ python bench/table.py
 python bench/split.py known  # split first, needs the stems made by colab/main_split.py
 python bench/split.py songs
 python bench/many.py         # several notes at once
+python bench/hear.py         # the computed listening check
+python bench/melodyne.py     # scores Melodyne exports, if you made them
 python bench/figure.py
 ```
 
