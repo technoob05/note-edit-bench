@@ -8,10 +8,10 @@ We measured it with open tools, on music where the correct answer is known and o
 
 **What we learned**
 
-1. When one instrument plays alone and PitchNet is told which note to remove, about 3.5 % of the error is left (median). With a band and drums around it, about a third is left.
-2. When PitchNet must find the note itself in our full mix and removes it directly, the median result is no better than leaving the song alone.
-3. Splitting the song into stems before editing did not clearly help. In old Suno and Udio songs, 17 of 30 edits passed both of our pitch checks, against 13 without splitting. In four new songs from an open generator, both ways passed in 6 of 16. Try both and keep the one that sounds better.
-4. No open tool we tried reaches our 10 dB line (a tenth of the error left) as a median in the full mix with drums. If you build one, this test is ready for it.
+1. When one instrument plays alone and PitchNet is told which note to remove, about 3.5 % of the error energy of the unedited song is left (median). With a band and drums around it, about a third is left.
+2. When PitchNet must find the note itself among a band and drums and removes it directly, the median result is no better than leaving the song alone.
+3. Splitting the song into stems before editing did not clearly help. In old Suno and Udio songs, 17 of 30 edits passed both of our pitch checks, against 13 without splitting. In four new songs from an open generator, each way passed in 6 of 16, and only 3 of those places are the same. Try both and keep the one that sounds better.
+4. For removing a note from the mix with band and drums, every open tool we tried has a median under our 10 dB line (a tenth of the error energy left). If you build one, this test is ready for it.
 
 **Try it on your own song, free**
 
@@ -29,7 +29,7 @@ This is a small screening test for tools that promise to do it. In the main test
 - Each target is heard three ways: its instrument alone (`own`), all pitched instruments (`band`), and the band with drums (`drums`). That gives 72 cases.
 - Two edits: remove the note (`mute`), and raise it by two semitones (`up2`).
 
-The main score is the mute gain: how much closer the edit is to the correct answer than the unedited song. 0 dB means no closer. 10 dB means one tenth of the error is left.
+The main score is the mute gain: how much closer the edit is to the correct answer than the unedited song. 0 dB means no closer. 10 dB means one tenth of the error energy of the unedited song is left.
 
 ## Results
 
@@ -45,7 +45,7 @@ Mute gain in dB, median of 24 notes, higher is better.
 | NoteSep, told the note | 13.9 | 5.6 | 4.5 |
 | PitchNet, finds notes itself | 12.3 | 0.1 | 0.0 |
 
-By the rule fixed in advance, removing one note from a full mix is not solved here: no system reaches 10 dB with drums. With drums, the simple mask is close behind PitchNet: 4.4 against 4.7 dB. PitchNet loses 10.3 dB [9.0, 12.5] between the instrument alone and the band with drums.
+By the rule fixed in advance, removing one note from a full mix is not solved here: no system has a median of 10 dB with drums. With drums, the simple mask is close behind PitchNet when both are told the note: 4.4 against 4.7 dB. In that mode PitchNet loses 10.3 dB [9.0, 12.5] per note (median) between the instrument alone and the band with drums.
 
 NoteSep loses 9.0 dB [7.0, 11.5] in the same comparison.
 
@@ -109,13 +109,13 @@ Where the correct answer is known, in the mix with band and drums (mute gain in 
 | Its second detection mode (`guided`), 32 notes | 0.0 | 3.0 | 1.2 [0.0, 3.6] |
 | Told the note, 32 notes | 4.5 | 5.3 | 0.8 [0.6, 1.1] |
 
-Our rule was that the first interval must be above zero before we say "splitting helps". It touches zero, so by our own rule that is **not shown yet**. The intervals resample the 8 pieces; a sung case counts with the piece it was made from. The stem is chosen with the known pitch and time of the note in every row, also when PitchNet finds the note itself. The 8 sung notes have a median gain of 4.5 dB, but 8 notes are few.
+Our rule was that the first interval must be above zero before we say "splitting helps". It touches zero, so by our own rule that is **not shown yet**. The intervals resample the 8 pieces; a sung case counts with the piece it was made from. The stem is chosen with the known pitch and time of the note in every row, also when PitchNet finds the note itself. For the 8 sung notes, splitting first adds a median of 4.5 dB per note when PitchNet finds the note itself, but 8 notes are few.
 
 People already work this way by hand: [this producer](https://www.youtube.com/watch?v=l4TP-HGJ4-0) (Japanese) splits a Suno song into stems and repairs the clashing chord notes in Melodyne.
 
 ## Would a listener notice?
 
-No people rated the sound. Instead, `bench/hear.py` uses a simple model of hearing: a loud sound hides a quiet error near it. It counts how much of the time around the note has an error that the model says is loud enough to hear. The rules and the three controls are in [PLAN_5.md](PLAN_5.md). The quiet-noise control failed in the first run, because its noise also filled the silent parts. We shaped that noise frame by frame, left the hearing model as it was, and all three controls passed.
+No people rated the sound. Instead, `bench/hear.py` uses a simple model of hearing: a loud sound hides a quiet error at a similar pitch. It counts how much of the time, from the start of the note to 0.3 seconds after its end, has an error that the model says is loud enough to hear. The rules and the three controls are in [PLAN_5.md](PLAN_5.md). The quiet-noise control failed in the first run, because its noise also filled the silent parts. We shaped that noise frame by frame, left the hearing model as it was, and all three controls passed.
 
 Median share of the time that the model flags an audible error, 24 notes with band and drums, lower is better. In brackets: notes flagged for at most 5 % of the time. We chose that limit; no listener has confirmed it.
 
@@ -126,7 +126,7 @@ Median share of the time that the model flags an audible error, 24 notes with ba
 | PitchNet, finds notes itself | 49 % (1 of 24) | 51 % (0 of 24) |
 | NoteSep, told the note | 41 % (6 of 24) | 45 % (0 of 24) |
 
-For removing a note, the flagged time falls from 68 % to between 37 and 49 %. For raising a note it stays between 45 and 51 %, about the same as the unedited song (49 %). SpanSynth-Edit gets 100 % in both columns. That is expected, because it plays the whole span again and the model compares with one exact answer, so do not read it as "sounds bad". An audible difference is also not always an ugly one.
+For removing a note, PitchNet (both modes) and NoteSep lower the flagged time from 68 % to between 37 and 49 %. For raising a note they stay between 45 and 51 %, about the same as the unedited song (49 %). SpanSynth-Edit gets 100 % in both columns. That is expected, because it plays the whole span again and the model compares with one exact answer, so do not read it as "sounds bad". An audible difference is also not always an ugly one.
 
 The full table is in [results_hear/table.txt](results_hear/table.txt). `listen/nghe-thu.html` (in Vietnamese) lets you hear some of the edits yourself. `listen/build.py` makes it.
 
