@@ -145,14 +145,14 @@ The full table is in [results_hear/table.txt](results_hear/table.txt). `listen/n
 
 ## Melodyne on six notes
 
-Melodyne is the paid program many producers use for this job. We used the trial of Melodyne 5.4.2 Studio with the algorithm Polyphonic Sustain and followed the rules we wrote in [PLAN_5.md](PLAN_5.md) before seeing any result. The six notes are melody notes in a band with drums, each raised by two semitones.
+Melodyne is a paid program for changing single notes in a recording. We used the trial of Melodyne 5.4.2 Studio with the algorithm Polyphonic Sustain and followed the rules we wrote in [PLAN_5.md](PLAN_5.md) before seeing any result. We tried to raise each of six melody notes by two semitones, in a full band with drums.
 
 - Two notes appeared as separate objects and could be moved. The match with the correct answer improved by 9.0 and 6.4 dB. PitchNet told the note reached 8.8 and 5.2 dB on the same two, and NoteSep 5.7 and 4.6 dB.
-- On those two notes the computed listening check was not better than leaving the song alone: 69 % and 51 % of the frames were disturbed, against 68 % and 49 %.
+- On those two notes the computed listening check was not better than leaving the song alone: it marked 69 % and 51 % of the short audio frames as disturbed after the edit, and 68 % and 49 % in the unedited song.
 - Three notes did not appear at their pitch and time.
 - One note was joined with the same note repeated before and after it.
 
-A person can still split or reassign notes by hand in Melodyne. Our rules did not allow that, so a skilled user may do better. Pictures of the four missing notes are in [results_hear/melodyne](results_hear/melodyne). The edits were made with [melodyne-mcp](https://github.com/technoob05/melodyne-mcp).
+A person can still split or reassign notes by hand in Melodyne. Our rules did not allow that, so a skilled user may do better. Pictures of the four notes we could not move are in [results_hear/melodyne](results_hear/melodyne). The edits were made with [melodyne-mcp](https://github.com/technoob05/melodyne-mcp).
 
 ## Run it
 
