@@ -39,7 +39,7 @@ import json, shutil, sys
 from acestep.handler import AceStepHandler
 from acestep.llm_inference import LLMHandler
 from acestep.inference import GenerationParams, GenerationConfig, generate_music
-d = AceStepHandler(); print(d.initialize_service(project_root="/content/ace", config_path="acestep-v15-turbo", device="cuda"))
+d = AceStepHandler(); print(d.initialize_service(project_root="/content/ace", config_path="acestep-v15-turbo", device="cuda", offload_to_cpu=True))
 V = "[Verse]\\nĐêm nay thành phố lên đèn\\nMình ngồi nghe tiếng mưa quen\\n[Chorus]\\nHát lên cho hết ưu phiền\\nNgày mai nắng lại dịu êm"
 W = "[Verse]\\nI found a melody inside my head\\nIt kept me dancing when I should be in bed\\n[Chorus]\\nOne note away, one note away\\nTurn it around and make it stay"
 J = [("ace1", "slow Vietnamese pop ballad, piano, strings, female singer", V, False, 76), ("ace2", "upbeat pop song, electric guitar, synth, drums, male singer", W, False, 118), ("ace3", "jazz piano trio, piano, upright bass, brushed drums", "[Instrumental]", True, 104), ("ace4", "indie surf rock, clean electric guitar melody, bass, drums", "[Instrumental]", True, 126)]
@@ -50,7 +50,7 @@ for n, p, l, i, b in J:
 Path("/content/split.py").write_text(SPLIT)
 Path("/content/gen.py").write_text(GEN)
 sh("nvidia-smi -L; pip -q install demucs soundfile uv 2>&1 | tail -3; pip list 2>/dev/null | grep -i demucs")
-sh("git clone -q https://github.com/ACE-Music/ACE-Step-1.5 /content/ace && cd /content/ace && git fetch -q --depth 1 origin 2e59c9d00d62c86ddb3d3b779203a20663f001f7 && git checkout -q FETCH_HEAD && uv sync -q -p 3.11")
+sh("git clone -q https://github.com/ACE-Music/ACE-Step-1.5 /content/ace && cd /content/ace && git fetch -q --depth 1 origin 2e59c9d00d62c86ddb3d3b779203a20663f001f7 && git checkout -q FETCH_HEAD && sed -i 's/self.dtype = torch.float16/self.dtype = torch.float32/; s/return torch.float16/return torch.float32/' acestep/core/generation/handler/init_service_orchestrator.py acestep/core/generation/handler/memory_utils.py && git diff --stat && uv sync -q -p 3.11")
 sh(f"mkdir -p /content/ace_out /content/ace_cut; cp /content/gen.py /content/ace/gen.py; cd /content/ace && MPLBACKEND=Agg .venv/bin/python gen.py /content/ace_out;  for n in 1 2 3 4; do ffmpeg -v error -y -ss 10 -t 10 -i /content/ace_out/ace$n.flac -ac 1 -ar 44100 /content/ace_cut/ace$n.flac; cp /content/ace_out/ace$n.flac {O}/ace$n.flac; cp /content/ace_cut/ace$n.flac {O}/cut_ace$n.flac; done")
 sh(f"python /content/split.py /content/ace_cut {O}")
 (O / "done_ace2.txt").write_text("done")

@@ -10,7 +10,7 @@ We measured it with open tools, on music where the correct answer is known and o
 
 1. When one instrument plays alone, and the tool is told which note to remove, about 3.5 % of the note's energy stays as error. With a band and drums around it, about a third stays.
 2. When the tool must find the note itself in the full mix, the typical result is no better than leaving the song alone.
-3. Splitting the song into stems before editing looks worth trying: it worked in 17 of 30 places in old Suno and Udio songs, against 13 without splitting. The sample is too small to be sure.
+3. Splitting the song into stems before editing did not clearly help. In old Suno and Udio songs it worked in 17 of 30 places, against 13 without splitting. In four new songs from an open generator, both ways worked in 6 of 16. Try both and keep the one that sounds better.
 4. No open tool we tried reaches our 10 dB line (a tenth of the note's energy left) for a typical note in a full mix. If you build one, this test is ready for it.
 
 **Try it on your own song, free**
@@ -84,6 +84,18 @@ The rules were fixed in [PLAN_3.md](PLAN_3.md) before these numbers. Demucs spli
 
 Splitting won four extra places and lost none, in three different songs. Four out of four is not enough to rule out luck (sign test, p = 0.13). It can also cost something: in one Suno song the detector found all 25 other notes after the direct edit, and 22 after splitting.
 
+We then made four new songs with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) (two sung, two instrumental) and took 16 more notes under the same rules.
+
+| 16 notes in new ACE-Step songs | Edit directly | Split first |
+|---|---|---|
+| Both checks pass | 6 | 6 |
+| Detector sees the edit | 8 | 7 |
+| Spectrum check passes | 11 | 9 |
+
+Here splitting won three places and lost three others. Over all 46 notes the count is 19 against 23, with seven won and three lost (sign test, p = 0.34). The early advantage did not repeat, so we do not claim that splitting helps.
+
+Prompts and seed are in [colab_ace/main_ace.py](colab_ace/main_ace.py). On a T4 GPU the two sung songs came out as invalid numbers in 16-bit. The version we used names `ACESTEP_DTYPE` in its error message but never reads it, so the script switches the code to 32-bit. All four songs come from that one 32-bit run.
+
 Where the correct answer is known, in the mix with band and drums (mute gain in dB, median):
 
 | PitchNet mode | Edit directly | Split first | Paired gain |
@@ -132,6 +144,6 @@ python bench/figure.py
 
 The code is under [AGPL-3.0](LICENSE), because `cpp/pn.cpp` and `cpp/demo.cpp` link against PitchNet, which uses that licence. `cpp/tsf.h` is TinySoundFont (MIT, its own notice is in the file).
 
-Tools measured: [PitchNet](https://github.com/SessionLoops/PitchNet), [NoteSep](https://github.com/ben2002chou/notesep), [SpanSynth-Edit](https://github.com/mimbres/spansynth-edit), [Demucs](https://github.com/adefossez/demucs). The Suno and Udio songs and the VocalSet recordings are not in this repository; `bench/fetch.py` gets them from their public sources.
+Tools measured: [PitchNet](https://github.com/SessionLoops/PitchNet), [NoteSep](https://github.com/ben2002chou/notesep), [SpanSynth-Edit](https://github.com/mimbres/spansynth-edit), [Demucs](https://github.com/adefossez/demucs) (code under MIT; its author says the licence of the trained weights is not clear). The Suno and Udio songs and the VocalSet recordings are not in this repository; `bench/fetch.py` gets them from their public sources.
 
 The date written in `PLAN.md` is one day ahead of the real one (25 December 2026). The commit time is correct.
