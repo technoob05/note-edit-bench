@@ -1,0 +1,4 @@
+notes 46 | alone 19 | together 25
+together only 7 | alone only 1
+songs 13 | every chosen note right 1
+other notes still found 399 of 432

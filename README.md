@@ -94,6 +94,10 @@ We then made four new songs with [ACE-Step 1.5](https://github.com/ace-step/ACE-
 
 Here splitting won three places and lost three others. Over all 46 notes the count is 19 against 23, with seven won and three lost (sign test, p = 0.34). The early advantage did not repeat, so we do not claim that splitting helps.
 
+**Several notes at once.** With the rules in [PLAN_4.md](PLAN_4.md) we moved all chosen notes of a song in one pass, up to four, on the full mix. 25 of the 46 notes passed both checks, against 19 when each note was edited alone. In only 1 of 13 songs did every chosen note pass, and the detector still found 399 of the 432 other notes. A chosen note can hide or help a neighbour, so do not read 25 against 19 as "more notes work better". The 46 notes come from 13 songs: one rap song had no note that fits the rule, so the 14 in the plan is one too many.
+
+This test covers PitchNet. It does not show what Suno or Udio can do from a prompt.
+
 Prompts and seed are in [colab_ace/main_ace.py](colab_ace/main_ace.py). On a T4 GPU the two sung songs came out as invalid numbers in 16-bit. The version we used names `ACESTEP_DTYPE` in its error message but never reads it, so the script switches the code to 32-bit. All four songs come from that one 32-bit run.
 
 Where the correct answer is known, in the mix with band and drums (mute gain in dB, median):
@@ -137,6 +141,7 @@ python bench/run_remote.py  # score the files made on a GPU by colab/main.py
 python bench/table.py
 python bench/split.py known  # split first, needs the stems made by colab/main_split.py
 python bench/split.py songs
+python bench/many.py         # several notes at once
 python bench/figure.py
 ```
 

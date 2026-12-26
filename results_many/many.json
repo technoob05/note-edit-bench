@@ -1,0 +1,334 @@
+{
+ "notes": [
+  {
+   "song": "suno1",
+   "note": 13,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "suno1",
+   "note": 12,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "suno1",
+   "note": 15,
+   "alone": false,
+   "together": true
+  },
+  {
+   "song": "suno1",
+   "note": 16,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "suno2",
+   "note": 6,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "suno2",
+   "note": 25,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "suno2",
+   "note": 28,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "suno2",
+   "note": 14,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "suno3",
+   "note": 18,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "suno3",
+   "note": 24,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "suno3",
+   "note": 17,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "suno3",
+   "note": 9,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "suno4",
+   "note": 12,
+   "alone": false,
+   "together": true
+  },
+  {
+   "song": "suno4",
+   "note": 14,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "suno4",
+   "note": 17,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "suno4",
+   "note": 7,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "suno5",
+   "note": 6,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "udio2",
+   "note": 1,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "udio3",
+   "note": 10,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "udio3",
+   "note": 14,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "udio3",
+   "note": 8,
+   "alone": false,
+   "together": true
+  },
+  {
+   "song": "udio3",
+   "note": 13,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "udio4",
+   "note": 6,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "udio4",
+   "note": 9,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "udio4",
+   "note": 10,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "udio4",
+   "note": 8,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "udio5",
+   "note": 24,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "udio5",
+   "note": 12,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "udio5",
+   "note": 19,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "udio5",
+   "note": 22,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "ace1",
+   "note": 10,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "ace1",
+   "note": 20,
+   "alone": true,
+   "together": false
+  },
+  {
+   "song": "ace1",
+   "note": 17,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "ace1",
+   "note": 27,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "ace2",
+   "note": 31,
+   "alone": false,
+   "together": true
+  },
+  {
+   "song": "ace2",
+   "note": 41,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "ace2",
+   "note": 38,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "ace2",
+   "note": 33,
+   "alone": false,
+   "together": true
+  },
+  {
+   "song": "ace3",
+   "note": 22,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "ace3",
+   "note": 11,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "ace3",
+   "note": 15,
+   "alone": false,
+   "together": false
+  },
+  {
+   "song": "ace3",
+   "note": 23,
+   "alone": false,
+   "together": true
+  },
+  {
+   "song": "ace4",
+   "note": 35,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "ace4",
+   "note": 39,
+   "alone": true,
+   "together": true
+  },
+  {
+   "song": "ace4",
+   "note": 41,
+   "alone": false,
+   "together": true
+  },
+  {
+   "song": "ace4",
+   "note": 31,
+   "alone": false,
+   "together": false
+  }
+ ],
+ "others": {
+  "suno1": [
+   40,
+   41
+  ],
+  "suno2": [
+   34,
+   37
+  ],
+  "suno3": [
+   56,
+   59
+  ],
+  "suno4": [
+   21,
+   22
+  ],
+  "suno5": [
+   12,
+   12
+  ],
+  "udio2": [
+   1,
+   1
+  ],
+  "udio3": [
+   13,
+   17
+  ],
+  "udio4": [
+   9,
+   9
+  ],
+  "udio5": [
+   34,
+   40
+  ],
+  "ace1": [
+   45,
+   51
+  ],
+  "ace2": [
+   53,
+   56
+  ],
+  "ace3": [
+   37,
+   40
+  ],
+  "ace4": [
+   44,
+   47
+  ]
+ }
+}
