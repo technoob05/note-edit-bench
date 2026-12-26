@@ -462,5 +462,165 @@
    13.2
   ]
  ],
- "pitchnet_guided|voice": 1.4
+ "pitchnet_guided|voice": 1.4,
+ "notesep|mute|own": [
+  14.5,
+  [
+   10.6,
+   17.2
+  ],
+  8
+ ],
+ "notesep|mute|band": [
+  5.1,
+  [
+   1.9,
+   9.5
+  ],
+  8
+ ],
+ "notesep|mute|drums": [
+  4.9,
+  [
+   1.9,
+   9.0
+  ],
+  8
+ ],
+ "notesep|mute_spec|own": [
+  14.9,
+  [
+   11.0,
+   18.0
+  ],
+  8
+ ],
+ "notesep|mute_spec|band": [
+  5.5,
+  [
+   2.3,
+   10.2
+  ],
+  8
+ ],
+ "notesep|mute_spec|drums": [
+  5.3,
+  [
+   2.3,
+   9.6
+  ],
+  8
+ ],
+ "notesep|by_mute|own": [
+  28.1,
+  [
+   25.5,
+   35.3
+  ],
+  8
+ ],
+ "notesep|by_mute|band": [
+  40.5,
+  [
+   35.8,
+   41.5
+  ],
+  8
+ ],
+ "notesep|by_mute|drums": [
+  38.8,
+  [
+   35.6,
+   40.9
+  ],
+  8
+ ],
+ "notesep|drop": [
+  9.6,
+  [
+   1.6,
+   12.3
+  ]
+ ],
+ "notesep|voice": 4.9,
+ "notesep_sum|mute|own": [
+  12.4,
+  [
+   10.6,
+   15.8
+  ],
+  8
+ ],
+ "notesep_sum|mute|band": [
+  4.9,
+  [
+   1.7,
+   9.2
+  ],
+  8
+ ],
+ "notesep_sum|mute|drums": [
+  4.7,
+  [
+   1.6,
+   8.7
+  ],
+  8
+ ],
+ "notesep_sum|mute_spec|own": [
+  15.1,
+  [
+   10.9,
+   18.8
+  ],
+  8
+ ],
+ "notesep_sum|mute_spec|band": [
+  5.5,
+  [
+   2.3,
+   10.2
+  ],
+  8
+ ],
+ "notesep_sum|mute_spec|drums": [
+  5.3,
+  [
+   2.3,
+   9.6
+  ],
+  8
+ ],
+ "notesep_sum|by_mute|own": [
+  28.0,
+  [
+   25.5,
+   35.2
+  ],
+  8
+ ],
+ "notesep_sum|by_mute|band": [
+  40.4,
+  [
+   35.7,
+   41.4
+  ],
+  8
+ ],
+ "notesep_sum|by_mute|drums": [
+  38.7,
+  [
+   35.6,
+   40.7
+  ],
+  8
+ ],
+ "notesep_sum|drop": [
+  8.9,
+  [
+   1.9,
+   11.1
+  ]
+ ],
+ "notesep_sum|voice": 4.7
 }

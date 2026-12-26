@@ -2,15 +2,16 @@
 
 **Your AI song is perfect, except for one note. Can you fix only that note?**
 
-Tools say yes. We measured it, on songs where the correct answer is known, and on real songs from Suno and Udio.
+We measured it with open tools, on music where the correct answer is known and on old songs from Suno and Udio.
 
 ![Error left after removing one note, and how many edits worked in real AI songs](assets/result.svg)
 
 **What we learned**
 
-1. When the instrument plays alone, one note comes out almost cleanly. With a band and drums around it, about a third of the note's energy stays as error.
-2. Split the song into stems first, then edit. In old Suno and Udio songs that worked in 17 of 30 places instead of 13.
-3. No open tool we tried removes one note cleanly from a full mix yet. If you build one, this test is ready for it.
+1. When one instrument plays alone, and the tool is told which note to remove, about 3.5 % of the note's energy stays as error. With a band and drums around it, about a third stays.
+2. When the tool must find the note itself in the full mix, the typical result is no better than leaving the song alone.
+3. Splitting the song into stems before editing looks worth trying: it worked in 17 of 30 places in old Suno and Udio songs, against 13 without splitting. The sample is too small to be sure.
+4. No open tool we tried reaches our 10 dB line (a tenth of the note's energy left) for a typical note in a full mix. If you build one, this test is ready for it.
 
 **Try it on your own song, free**
 
@@ -44,7 +45,7 @@ Mute gain in dB, median of 24 notes, higher is better.
 | NoteSep, told the note | 13.9 | 5.6 | 4.5 |
 | PitchNet, finds notes itself | 12.3 | 0.1 | 0.0 |
 
-By the rule fixed in advance, removing one note from a full mix is not solved here: no system reaches 10 dB with drums. PitchNet loses 10.3 dB [9.0, 12.5] between the instrument alone and the band with drums.
+By the rule fixed in advance, removing one note from a full mix is not solved here: no system reaches 10 dB with drums. The simple mask is close behind PitchNet in the full mix: the paired difference is only 0.3 dB. PitchNet loses 10.3 dB [9.0, 12.5] between the instrument alone and the band with drums.
 
 NoteSep loses 9.0 dB [7.0, 11.5] in the same comparison.
 
@@ -60,7 +61,7 @@ The rules were fixed in `PLAN_2.md` before these numbers.
 |---|---|---|---|
 | Simple mask, told the note | 11.2 | 5.1 | 4.9 |
 | PitchNet engine, told the note | 11.5 | 4.5 | 4.0 [3.0, 7.0] |
-| NoteSep, told the note (rounded to whole semitones) | NS1 | NS2 | NS3 |
+| NoteSep, told the note (rounded to whole semitones) | 14.5 | 5.1 | 4.9 [1.9, 9.0] |
 | PitchNet, finds notes itself | 11.5 | 0.7 | 0.0 |
 
 **Songs.** Five songs from Suno (v3) and five from Udio, from public datasets. PitchNet found the notes itself and raised 30 of them by 3 semitones. An edit counts only when the detector and a plain spectrum check both see the new note arrive and the old one leave.
@@ -81,17 +82,18 @@ The rules were fixed in [PLAN_3.md](PLAN_3.md) before these numbers. Demucs spli
 | Suno | 7 of 17 | 8 of 17 |
 | Udio | 6 of 13 | 9 of 13 |
 
-Splitting won four extra places and lost none. The sample is small.
+Splitting won four extra places and lost none, in three different songs. Four out of four is not enough to rule out luck (sign test, p = 0.13). It can also cost something: in one Suno song the detector found all 25 other notes after the direct edit, and 22 after splitting.
 
 Where the correct answer is known, in the mix with band and drums (mute gain in dB, median):
 
-| | Edit directly | Split first | Paired gain |
+| PitchNet mode | Edit directly | Split first | Paired gain |
 |---|---|---|---|
-| PitchNet finds the note itself, 32 notes | 0.0 | 3.0 | 1.4 [0.0, 3.3] |
+| Finds the note itself, 32 notes | 0.0 | 3.0 | 1.4 [0.0, 3.3] |
 | of these, 8 sung notes | 0.0 | 5.3 | 4.5 [0.5, 9.1] |
-| PitchNet is told the note, 32 notes (added later, not in the plan) | 4.5 | 5.3 | 0.8 [0.6, 1.2] |
+| Its second detection mode (`guided`), 32 notes | 0.0 | 3.0 | 1.2 [0.0, 3.6] |
+| Told the note, 32 notes | 4.5 | 5.3 | 0.8 [0.6, 1.1] |
 
-So splitting helps a little, most for singing. The first interval only just clears zero, and every median is still far from the 10 dB we call good enough.
+Our rule was that the first interval must be above zero before we say "splitting helps". It touches zero, so by our own rule that is **not shown yet**. The intervals resample the 8 pieces; a sung case counts with the piece it was made from. The stem is chosen with the known pitch and time of the note, as a person who hears the wrong note would do. Most sung notes gained more, but 8 notes are few.
 
 People already work this way by hand: [this producer](https://www.youtube.com/watch?v=l4TP-HGJ4-0) (Japanese) splits a Suno song into stems and repairs the clashing chord notes in Melodyne.
 
@@ -104,9 +106,11 @@ People already work this way by hand: [this producer](https://www.youtube.com/wa
 - No commercial recordings, and no songs from new versions of Suno. The free Suno plan has no downloads, and Udio has switched downloads off.
 - The sung part has only 8 notes, so its numbers are wide, and the band is not in the key of the singer.
 - One SoundFont made all the sounds. Real mixes with reverb and mastering may behave differently.
-- In the band and drum mixes, 18 of the 24 targets have another note one or two octaves away at the same moment. With the instrument alone, none has. Part of the loss comes from this.
-- PitchNet normally finds the notes itself. The rows marked `score` give it the correct position through a small adapter we wrote, so they show its separation engine and not its normal use.
+- In the band and drum mixes, 18 of the 24 targets have another note one or two octaves away at the same moment. With the instrument alone, none has. This may explain part of the loss; we did not test it separately.
+- PitchNet normally finds the notes itself. The rows marked "told the note" (`score` in the files) give it the correct position through a small adapter we wrote, so they show its separation engine and not its normal use.
 - NoteSep received a 5 second window around the note, because a longer one did not fit in the memory of the machine.
+- The note detector that judges the song edits is the one PitchNet uses, and we only chose notes it could find. The spectrum check is separate, but it also picks the stem. These are checks of the pitch and not of the sound.
+- The third test reuses notes from the first two. Fresh songs are the next step.
 - No person has rated the sound. The scores do not say how disturbing an error is to hear.
 - Melodyne is a paid program and was not run.
 

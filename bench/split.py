@@ -100,7 +100,7 @@ if sys.argv[1] == "known":
         for tag, q in (("all", C), ("instruments", [c for c in C if not c["name"].startswith("s")]), ("singing", [c for c in C if c["name"].startswith("s")])):
             s = np.array([next(r["mute"] for r in A if r["system"] == "split_" + m and r["name"] == c["name"]) for c in q])
             d = np.array([P["pitchnet_" + m, c["name"]] for c in q])
-            p = np.array([c["name"][:2] + str(c["piece"]) for c in q])
+            p = np.array([c["piece"] for c in q])
             print(m, tag, len(q), "| direct %.1f | split %.1f | gain %.1f" % (np.median(d), np.median(s), np.median(s - d)), boot(s - d, p), "better in", int((s > d).sum()), "missed", sum(not r["hit"] for r in A if r["system"] == "split_" + m and r["name"] in {c["name"] for c in q}))
 else:
     with ThreadPoolExecutor(3) as ex:

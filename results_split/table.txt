@@ -1,0 +1,13 @@
+app all 32 | direct 0.0 | split 3.0 | gain 1.4 [0.0, 3.3] better in 22 missed 4
+app instruments 24 | direct -0.0 | split 1.5 | gain 0.8 [-0.0, 3.2] better in 15 missed 3
+app singing 8 | direct 0.0 | split 5.3 | gain 4.5 [0.5, 9.1] better in 7 missed 1
+guided all 32 | direct 0.0 | split 3.0 | gain 1.2 [0.0, 3.6] better in 18 missed 3
+guided instruments 24 | direct -0.0 | split 1.9 | gain 0.1 [-0.2, 3.2] better in 12 missed 2
+guided singing 8 | direct 1.4 | split 7.6 | gain 5.0 [0.4, 10.1] better in 6 missed 1
+score all 32 | direct 4.5 | split 5.3 | gain 0.8 [0.6, 1.1] better in 28 missed 0
+score instruments 24 | direct 4.7 | split 5.2 | gain 0.6 [0.5, 1.0] better in 21 missed 0
+score singing 8 | direct 4.0 | split 6.4 | gain 1.5 [0.7, 3.4] better in 7 missed 0
+suno direct 17 edits | detector 8 | spectrum 11 | both 7 | missed 0 | other notes kept 98 %
+suno split 17 edits | detector 8 | spectrum 12 | both 8 | missed 3 | other notes kept 97 %
+udio direct 13 edits | detector 6 | spectrum 11 | both 6 | missed 0 | other notes kept 95 %
+udio split 13 edits | detector 9 | spectrum 10 | both 9 | missed 1 | other notes kept 98 %
