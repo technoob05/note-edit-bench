@@ -1,11 +1,12 @@
-import json, subprocess
+import json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from scipy.signal import istft, resample_poly, stft
 from score import D, R, score
 O = R / "out"
 O.mkdir(exist_ok=True)
-cases = json.loads((D / "cases.json").read_text())
+T = sys.argv[1] if len(sys.argv) > 1 else ""
+cases = json.loads((D / f"cases{T}.json").read_text())
 
 
 def mask(c):
@@ -38,14 +39,14 @@ rows = []
 for c in cases:
     z = np.load(D / f"{c['name']}.npz")
     x, e, u = (z[k].astype(np.float64) for k in ("mix", "note", "up"))
-    for s, m, p in (("nothing", x, x), ("oracle", x - e, x - e + u), ("mask", mask(c), None)):
+    for s, m, p in (("nothing", x, None if T else x), ("oracle", x - e, None if T else x - e + u), ("mask", mask(c), None)):
         rows.append(dict(system=s, name=c["name"], **score(c, m, p)))
 with ThreadPoolExecutor(4) as ex:
     log = "".join(ex.map(lambda a: pn(*a), [(m, cases[i::6]) for m in ("score", "app", "guided") for i in range(6)]))
-(R / "results/pitchnet.log").write_text(log.replace(str(D) + "/", ""))
+(R / f"results/pitchnet{T}.log").write_text(log.replace(str(D) + "/", ""))
 hit = {(l.split()[0].split("/")[-1][:-4], l.split()[1]): "hit=1" in l for l in log.splitlines()}
 for c in cases:
     for m in ("score", "app", "guided"):
         y = [resample_poly(np.fromfile(O / f"{c['name']}.{m}.{q}", np.float32), 160, 441) for q in "mu"]
-        rows.append(dict(system="pitchnet_" + m, name=c["name"], hit=hit[c["name"], m], **score(c, *y)))
-(R / "results/local.json").write_text(json.dumps(rows))
+        rows.append(dict(system="pitchnet_" + m, name=c["name"], hit=hit[c["name"], m], **score(c, y[0], None if T else y[1])))
+(R / f"results{T}/local.json").write_text(json.dumps(rows))

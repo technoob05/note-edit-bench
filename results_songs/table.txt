@@ -1,0 +1,12 @@
+suno1 notes 45 candidates 12 unedited file identical True
+suno2 notes 41 candidates 12 unedited file identical True
+suno3 notes 63 candidates 12 unedited file identical True
+suno4 notes 26 candidates 9 unedited file identical True
+suno5 notes 13 candidates 1 unedited file identical True
+udio1 notes 9 candidates 0 unedited file identical True
+udio2 notes 2 candidates 1 unedited file identical True
+udio3 notes 21 candidates 4 unedited file identical True
+udio4 notes 13 candidates 7 unedited file identical True
+udio5 notes 44 candidates 23 unedited file identical True
+suno 17 edits | detector 8 | spectrum 11 | both 7 | other notes kept, median 98 % | median new +13.0 dB, old -7.1 dB
+udio 13 edits | detector 6 | spectrum 11 | both 6 | other notes kept, median 95 % | median new +8.5 dB, old -12.3 dB

@@ -1,8 +1,9 @@
-import json
+import json, sys
 import numpy as np
 from score import D, R, boot
-C = {c["name"]: c for c in json.loads((D / "cases.json").read_text())}
-rows = [r for f in sorted((R / "results").glob("*.json")) if f.name != "table.json" for r in json.loads(f.read_text())]
+V = sys.argv[1] if len(sys.argv) > 1 else ""
+C = {c["name"]: c for c in json.loads((D / f"cases{V}.json").read_text())}
+rows = [r for f in sorted((R / f"results{V}").glob("*.json")) if f.name != "table.json" for r in json.loads(f.read_text())]
 T = {}
 for s in dict.fromkeys(r["system"] for r in rows):
     q = {r["name"]: r for r in rows if r["system"] == s}
@@ -24,7 +25,7 @@ for s in dict.fromkeys(r["system"] for r in rows):
     d = np.array([q[n]["mute"] - q[n[:-3] + "drums"]["mute"] for n in a])
     T[f"{s}|drop"] = [round(float(np.median(d)), 1), boot(d, np.array([C[n]["piece"] for n in a]))]
     print(f"{s:15s}drop own to drums", T[f"{s}|drop"], "missed", sum(q[n].get("hit") is False for n in q))
-    for kind in ("melody", "chord", "octave"):
+    for kind in dict.fromkeys(c["kind"] for c in C.values()):
         T[f"{s}|{kind}"] = round(float(np.median([q[n]["mute"] for n in q if C[n]["mix"] == "drums" and C[n]["kind"] == kind])), 1)
-    print(" " * 15 + "in drums mix:", {k: T[f"{s}|{k}"] for k in ("melody", "chord", "octave")})
-(R / "results/table.json").write_text(json.dumps(T, indent=1))
+    print(" " * 15 + "in drums mix:", {k: T[f"{s}|{k}"] for k in dict.fromkeys(c["kind"] for c in C.values())})
+(R / f"results{V}/table.json").write_text(json.dumps(T, indent=1))

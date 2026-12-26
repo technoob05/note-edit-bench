@@ -1,0 +1,26 @@
+nothing        mute       own    0.0 [0.0, 0.0] n=8 | band    0.0 [0.0, 0.0] n=8 | drums    0.0 [0.0, 0.0] n=8
+nothing        mute_spec  own    0.0 [0.0, 0.0] n=8 | band    0.0 [0.0, 0.0] n=8 | drums    0.0 [0.0, 0.0] n=8
+nothing        by_mute    own   58.1 [52.8, 63.4] n=8 | band   49.1 [43.9, 51.3] n=8 | drums   49.3 [44.3, 51.5] n=8
+oracle         mute       own  212.9 [208.7, 219.4] n=8 | band  212.9 [208.7, 219.4] n=8 | drums  212.9 [208.7, 219.4] n=8
+oracle         mute_spec  own  187.6 [183.4, 194.0] n=8 | band  186.0 [182.7, 193.4] n=8 | drums  186.0 [182.6, 193.4] n=8
+oracle         by_mute    own  201.0 [195.3, 202.9] n=8 | band  206.9 [206.4, 207.6] n=8 | drums  207.4 [206.8, 208.1] n=8
+mask           mute       own   11.2 [10.5, 13.3] n=8 | band    5.1 [2.1, 7.8] n=8 | drums    4.9 [2.0, 7.7] n=8
+mask           mute_spec  own   11.6 [10.7, 13.8] n=8 | band    5.7 [2.4, 8.6] n=8 | drums    5.4 [2.3, 8.2] n=8
+mask           by_mute    own   30.6 [27.8, 36.2] n=8 | band   34.1 [30.4, 37.8] n=8 | drums   33.8 [30.2, 37.6] n=8
+mask           drop own to drums [6.2, [3.7, 11.7]] missed 0
+               in drums mix: {'voice': 4.9}
+pitchnet_score mute       own   11.5 [7.8, 13.6] n=8 | band    4.5 [3.8, 7.2] n=8 | drums    4.0 [3.0, 7.0] n=8
+pitchnet_score mute_spec  own   11.7 [8.1, 14.2] n=8 | band    5.1 [4.0, 8.0] n=8 | drums    4.5 [3.4, 7.6] n=8
+pitchnet_score by_mute    own   24.0 [22.3, 29.6] n=8 | band   34.1 [29.5, 37.4] n=8 | drums   33.4 [28.8, 34.3] n=8
+pitchnet_score drop own to drums [6.7, [3.5, 8.8]] missed 0
+               in drums mix: {'voice': 4.0}
+pitchnet_app   mute       own   11.5 [7.0, 15.8] n=8 | band    0.7 [-0.0, 4.1] n=8 | drums    0.0 [0.0, 4.5] n=8
+pitchnet_app   mute_spec  own   11.7 [7.1, 16.5] n=8 | band    0.8 [-0.0, 4.3] n=8 | drums    0.0 [-0.0, 5.0] n=8
+pitchnet_app   by_mute    own   26.5 [23.4, 33.7] n=8 | band   42.3 [33.6, 47.1] n=8 | drums   43.7 [35.5, 50.4] n=8
+pitchnet_app   drop own to drums [10.8, [5.1, 13.8]] missed 9
+               in drums mix: {'voice': 0.0}
+pitchnet_guidedmute       own   11.2 [6.5, 16.2] n=8 | band    2.8 [-0.0, 4.5] n=8 | drums    1.4 [0.0, 3.8] n=8
+pitchnet_guidedmute_spec  own   11.4 [6.7, 17.1] n=8 | band    3.1 [-0.0, 5.5] n=8 | drums    1.5 [-0.0, 4.5] n=8
+pitchnet_guidedby_mute    own   25.9 [22.6, 34.1] n=8 | band   40.3 [33.1, 43.9] n=8 | drums   40.0 [32.4, 48.5] n=8
+pitchnet_guideddrop own to drums [9.5, [4.2, 13.2]] missed 7
+               in drums mix: {'voice': 1.4}
