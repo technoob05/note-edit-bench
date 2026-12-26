@@ -141,7 +141,18 @@ The full table is in [results_hear/table.txt](results_hear/table.txt). `listen/n
 - The note detector that judges the song edits is the one PitchNet uses, and we only chose notes it could find. The spectrum check is separate, but it also picks the stem. These are checks of the pitch and not of the sound.
 - The third test reuses notes from the first two. Fresh songs are the next step.
 - No person has rated the sound. The listening check is a computed estimate, and it is not a full PEAQ test. It does not say how disturbing an error is.
-- Melodyne, a paid program, has no result here yet. The six clips and the rules are fixed in [PLAN_5.md](PLAN_5.md), and `bench/melodyne.py` scores the exports.
+- Melodyne was tried on six notes only, so this says nothing about it in general. See the next section.
+
+## Melodyne on six notes
+
+Melodyne is the paid program many producers use for this job. We used the trial of Melodyne 5.4.2 Studio with the algorithm Polyphonic Sustain and followed the rules we wrote in [PLAN_5.md](PLAN_5.md) before seeing any result. The six notes are melody notes in a band with drums, each raised by two semitones.
+
+- Two notes appeared as separate objects and could be moved. The match with the correct answer improved by 9.0 and 6.4 dB. PitchNet told the note reached 8.8 and 5.2 dB on the same two, and NoteSep 5.7 and 4.6 dB.
+- On those two notes the computed listening check was not better than leaving the song alone: 69 % and 51 % of the frames were disturbed, against 68 % and 49 %.
+- Three notes did not appear at their pitch and time.
+- One note was joined with the same note repeated before and after it.
+
+A person can still split or reassign notes by hand in Melodyne. Our rules did not allow that, so a skilled user may do better. Pictures of the four missing notes are in [results_hear/melodyne](results_hear/melodyne). The edits were made with [melodyne-mcp](https://github.com/technoob05/melodyne-mcp).
 
 ## Run it
 

@@ -30,3 +30,7 @@ The check must pass three controls before its numbers are used:
 - The person picks the note, so this compares with tools that are told the note.
 - If Melodyne does not show the note as a separate object, that clip counts as "note not found" and is reported.
 - Six notes describe these six notes. No claim that one tool is better in general.
+
+## Result, 26 December 2026
+
+Melodyne 5.4.2 Studio trial showed two of the six notes as separate objects (p1, p3). In p2, p4 and p5 no object was shown at the pitch and time of the note. In p6 the note was joined with its repeats. The rules above were not changed. Numbers: `results_hear/melodyne.json`.
