@@ -20,6 +20,8 @@ The check must pass three controls before its numbers are used:
 2. The correct answer plus noise shaped 20 dB below its own spectrum has a median of at most 5 %.
 3. The unedited song has a median of at least 50 % for an instrument alone.
 
+**Amendment after the first run.** Control 2 failed (71.5 % for removing a note with the instrument alone). The noise was shaped by the spectrum of the whole clip, so it was equally loud in silent parts, where nothing can hide it. The control now shapes the noise frame by frame, 20 dB below the correct answer at each moment. The hearing model, limits and scores stay the same. If a control fails again, the check is dropped and no number from it is used.
+
 ## Melodyne
 
 - The six clips in `listen/melodyne`: the melody note of pieces 1 to 6 in the band with drums. One note each, raised by two semitones, in the trial of Melodyne 5 with the algorithm Polyphonic Sustain and no other change.
