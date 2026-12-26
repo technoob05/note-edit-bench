@@ -30,7 +30,7 @@ def known(c):
     S[j].tofile(f)
     k = [q["id"] for q in c["score"]].index(c["target"])
     out = []
-    for m in ("app", "guided"):
+    for m in ("app", "guided", "score"):
         o = O / f"{n}.{m}"
         i = "\n".join([f"{f} 44100 {m} {k} {len(c['score'])} {o}.m {o}.u"] + [f"{q['start']} {q['end']} {q['pitch']}" for q in c["score"]])
         l = subprocess.run([R / "cpp/pn", R / "cpp/basic_pitch_nmp.onnx"], input=i, text=True, capture_output=True, check=True).stdout
@@ -90,12 +90,13 @@ C = [c for f in ("cases.json", "cases_voice.json") for c in json.loads((D / f).r
 W = R / os.environ.get("SPLIT_RESULTS", "results_split")
 W.mkdir(exist_ok=True)
 SONGS = [f"{s}{i}" for s in ("suno", "udio") for i in range(1, 6)] + [f"ace{i}" for i in range(1, 5)]
+SONGS = [s for s in SONGS if not s.startswith("ace") or (G / f"cut_{s}.flac").exists()]
 if sys.argv[1] == "known":
     with ThreadPoolExecutor(3) as ex:
         A = [r for q in ex.map(known, C) for r in q]
     (W / "known.json").write_text(json.dumps(A, indent=1))
     P = {(r["system"], r["name"]): r["mute"] for f in ("results/local.json", "results_voice/local.json") for r in json.loads((R / f).read_text()) if "mute" in r}
-    for m in ("app", "guided"):
+    for m in ("app", "guided", "score"):
         for tag, q in (("all", C), ("instruments", [c for c in C if not c["name"].startswith("s")]), ("singing", [c for c in C if c["name"].startswith("s")])):
             s = np.array([next(r["mute"] for r in A if r["system"] == "split_" + m and r["name"] == c["name"]) for c in q])
             d = np.array([P["pitchnet_" + m, c["name"]] for c in q])
@@ -108,4 +109,6 @@ else:
     for g in ("suno", "udio", "ace"):
         for w in ("direct", "split"):
             q = [r for r in B if r["song"].startswith(g) and r["way"] == w]
+            if not q:
+                continue
             print(g, w, len(q), "edits | detector", sum(r["detector"] for r in q), "| spectrum", sum(r["spectrum"] for r in q), "| both", sum(r["detector"] and r["spectrum"] for r in q), "| missed", sum(not r["hit"] for r in q), "| other notes kept %.0f %%" % (100 * np.median([r["others"] / r["of"] for r in q])))

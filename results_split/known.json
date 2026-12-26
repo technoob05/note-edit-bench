@@ -1,0 +1,866 @@
+[
+ {
+  "system": "split_app",
+  "name": "p1_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 4.0368765473702215,
+  "mute_spec": 3.7223366874319908,
+  "by_mute": 21.31859791730232
+ },
+ {
+  "system": "split_guided",
+  "name": "p1_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 2.867226390821813,
+  "mute_spec": 3.3588918361008817,
+  "by_mute": 50.93926560826099
+ },
+ {
+  "system": "split_score",
+  "name": "p1_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 12.575863160288925,
+  "mute_spec": 16.23180684143036,
+  "by_mute": 46.17158994227766
+ },
+ {
+  "system": "split_app",
+  "name": "p1_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -0.28566530287757635,
+  "mute_spec": -0.7535440762234625,
+  "by_mute": 23.23793808893964
+ },
+ {
+  "system": "split_guided",
+  "name": "p1_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -1.4724479920236955,
+  "mute_spec": -2.0887231867722207,
+  "by_mute": 21.696963864028366
+ },
+ {
+  "system": "split_score",
+  "name": "p1_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 7.664201421492226,
+  "mute_spec": 9.243969022915717,
+  "by_mute": 40.84689126688545
+ },
+ {
+  "system": "split_app",
+  "name": "p1_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 4.203298882359351,
+  "mute_spec": 5.394998324192004,
+  "by_mute": 37.85590013474864
+ },
+ {
+  "system": "split_guided",
+  "name": "p1_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 10.312860052340875,
+  "mute_spec": 12.447975687389313,
+  "by_mute": 43.22973106325047
+ },
+ {
+  "system": "split_score",
+  "name": "p1_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 5.330312828301035,
+  "mute_spec": 6.864390922236428,
+  "by_mute": 45.76907225352457
+ },
+ {
+  "system": "split_app",
+  "name": "p2_melody_drums",
+  "hit": false,
+  "stem": "other",
+  "mute": 1.2237805411672019e-08,
+  "mute_spec": 1.1699327848815033e-08,
+  "by_mute": 54.24220165109932
+ },
+ {
+  "system": "split_guided",
+  "name": "p2_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 6.967750668552353,
+  "mute_spec": 8.300434278449591,
+  "by_mute": 45.0398637365586
+ },
+ {
+  "system": "split_score",
+  "name": "p2_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 5.099473694527161,
+  "mute_spec": 5.729880426032665,
+  "by_mute": 44.402264577694936
+ },
+ {
+  "system": "split_app",
+  "name": "p2_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -0.015317403367539433,
+  "mute_spec": -0.9651930841607527,
+  "by_mute": 20.48166990757222
+ },
+ {
+  "system": "split_guided",
+  "name": "p2_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 0.21798397601799085,
+  "mute_spec": -0.5362845054833597,
+  "by_mute": 20.932355249246246
+ },
+ {
+  "system": "split_score",
+  "name": "p2_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 9.879591349479757,
+  "mute_spec": 8.85687263991521,
+  "by_mute": 32.144442819251225
+ },
+ {
+  "system": "split_app",
+  "name": "p2_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": -6.49957411915147,
+  "mute_spec": -7.06393612121711,
+  "by_mute": 12.085198087498155
+ },
+ {
+  "system": "split_guided",
+  "name": "p2_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": -6.531467788279875,
+  "mute_spec": -7.09301705469756,
+  "by_mute": 12.046355100509658
+ },
+ {
+  "system": "split_score",
+  "name": "p2_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 5.551267637255549,
+  "mute_spec": 7.391729974428217,
+  "by_mute": 39.87574796655458
+ },
+ {
+  "system": "split_app",
+  "name": "p3_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 13.349117006918434,
+  "mute_spec": 14.480441992712088,
+  "by_mute": 40.66400920691969
+ },
+ {
+  "system": "split_guided",
+  "name": "p3_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 13.568085008172762,
+  "mute_spec": 15.084719941637594,
+  "by_mute": 41.14801358139864
+ },
+ {
+  "system": "split_score",
+  "name": "p3_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 13.767745710058625,
+  "mute_spec": 15.03166416670375,
+  "by_mute": 40.824734283074164
+ },
+ {
+  "system": "split_app",
+  "name": "p3_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -0.4097539809930538,
+  "mute_spec": -1.534772891591897,
+  "by_mute": 26.90981806694785
+ },
+ {
+  "system": "split_guided",
+  "name": "p3_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -0.8576507788562249,
+  "mute_spec": -2.1130141041067656,
+  "by_mute": 25.447527748736086
+ },
+ {
+  "system": "split_score",
+  "name": "p3_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 1.4453085927356155,
+  "mute_spec": 0.8769569351813904,
+  "by_mute": 32.93596683724402
+ },
+ {
+  "system": "split_app",
+  "name": "p3_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.60715085156067,
+  "mute_spec": 4.444914462120685,
+  "by_mute": 43.47628567113398
+ },
+ {
+  "system": "split_guided",
+  "name": "p3_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 11.68599026313493,
+  "mute_spec": 14.253413200386529,
+  "by_mute": 44.33921462870042
+ },
+ {
+  "system": "split_score",
+  "name": "p3_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.6877307207386725,
+  "mute_spec": 4.535703134472796,
+  "by_mute": 45.33252563058619
+ },
+ {
+  "system": "split_app",
+  "name": "p4_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 12.56581771960528,
+  "mute_spec": 15.041960273632824,
+  "by_mute": 43.9531271149981
+ },
+ {
+  "system": "split_guided",
+  "name": "p4_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 13.563190724503674,
+  "mute_spec": 16.011262615889123,
+  "by_mute": 43.610435927107105
+ },
+ {
+  "system": "split_score",
+  "name": "p4_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 12.326901117569433,
+  "mute_spec": 13.94337919859451,
+  "by_mute": 39.696490624359704
+ },
+ {
+  "system": "split_app",
+  "name": "p4_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 1.280429282839587,
+  "mute_spec": 1.2570096633075132,
+  "by_mute": 25.48225083827797
+ },
+ {
+  "system": "split_guided",
+  "name": "p4_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 0.8348546813615505,
+  "mute_spec": 0.9028156127551197,
+  "by_mute": 26.094380188112844
+ },
+ {
+  "system": "split_score",
+  "name": "p4_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 3.2720641890124647,
+  "mute_spec": 3.6425024363800795,
+  "by_mute": 34.54450600518613
+ },
+ {
+  "system": "split_app",
+  "name": "p4_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 2.3533213949267253,
+  "mute_spec": 0.39389880989838566,
+  "by_mute": 18.62215894231415
+ },
+ {
+  "system": "split_guided",
+  "name": "p4_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 2.3818775395433596,
+  "mute_spec": 0.4442862627964745,
+  "by_mute": 18.684407603769984
+ },
+ {
+  "system": "split_score",
+  "name": "p4_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 4.341787207263896,
+  "mute_spec": 7.425498679895725,
+  "by_mute": 42.73055160066025
+ },
+ {
+  "system": "split_app",
+  "name": "p5_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 5.330457921615713,
+  "mute_spec": 5.398562920932633,
+  "by_mute": 23.113057268742757
+ },
+ {
+  "system": "split_guided",
+  "name": "p5_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 5.372647982117219,
+  "mute_spec": 5.487719104607053,
+  "by_mute": 23.288008883269164
+ },
+ {
+  "system": "split_score",
+  "name": "p5_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 10.248755965105644,
+  "mute_spec": 11.765253029926884,
+  "by_mute": 35.82387532495376
+ },
+ {
+  "system": "split_app",
+  "name": "p5_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -1.456895541549787,
+  "mute_spec": -2.77800501111021,
+  "by_mute": 19.800292792980642
+ },
+ {
+  "system": "split_guided",
+  "name": "p5_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -1.3324698446669467,
+  "mute_spec": -2.6481136046299865,
+  "by_mute": 20.002828574256597
+ },
+ {
+  "system": "split_score",
+  "name": "p5_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 5.097985754928173,
+  "mute_spec": 7.907953092124998,
+  "by_mute": 36.85924637177211
+ },
+ {
+  "system": "split_app",
+  "name": "p5_octave_drums",
+  "hit": false,
+  "stem": "other",
+  "mute": -4.9549454114122226e-08,
+  "mute_spec": -3.953081777246731e-08,
+  "by_mute": 42.19050380770288
+ },
+ {
+  "system": "split_guided",
+  "name": "p5_octave_drums",
+  "hit": false,
+  "stem": "other",
+  "mute": -4.9549454114122226e-08,
+  "mute_spec": -3.953081777246731e-08,
+  "by_mute": 42.19050380770288
+ },
+ {
+  "system": "split_score",
+  "name": "p5_octave_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 0.006763661981943303,
+  "mute_spec": -0.208466331078968,
+  "by_mute": 26.708882073168873
+ },
+ {
+  "system": "split_app",
+  "name": "p6_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -4.880913454269013,
+  "mute_spec": -5.122527309735033,
+  "by_mute": 11.35004132913773
+ },
+ {
+  "system": "split_guided",
+  "name": "p6_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -4.897859129859588,
+  "mute_spec": -5.139327499437151,
+  "by_mute": 11.333701267162573
+ },
+ {
+  "system": "split_score",
+  "name": "p6_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 13.657314162865067,
+  "mute_spec": 14.754667393687402,
+  "by_mute": 33.40060099792324
+ },
+ {
+  "system": "split_app",
+  "name": "p6_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 0.19380886776743622,
+  "mute_spec": -0.6033281626487863,
+  "by_mute": 25.000669372641124
+ },
+ {
+  "system": "split_guided",
+  "name": "p6_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -0.21022113055780856,
+  "mute_spec": -1.0558787930988203,
+  "by_mute": 24.42872910712709
+ },
+ {
+  "system": "split_score",
+  "name": "p6_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 4.4920552974439145,
+  "mute_spec": 5.445770901343203,
+  "by_mute": 38.56893191906633
+ },
+ {
+  "system": "split_app",
+  "name": "p6_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.52380144986212,
+  "mute_spec": 3.2445458401211584,
+  "by_mute": 20.07629094902483
+ },
+ {
+  "system": "split_guided",
+  "name": "p6_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.5270407327442905,
+  "mute_spec": 3.318202606372905,
+  "by_mute": 20.32011694588753
+ },
+ {
+  "system": "split_score",
+  "name": "p6_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.459031660955128,
+  "mute_spec": 4.188801640134673,
+  "by_mute": 40.756863127416665
+ },
+ {
+  "system": "split_app",
+  "name": "p7_melody_drums",
+  "hit": false,
+  "stem": "other",
+  "mute": -1.5463449491421813e-08,
+  "mute_spec": -1.5730287581322604e-08,
+  "by_mute": 56.07306533552229
+ },
+ {
+  "system": "split_guided",
+  "name": "p7_melody_drums",
+  "hit": false,
+  "stem": "other",
+  "mute": -1.5463449491421813e-08,
+  "mute_spec": -1.5730287581322604e-08,
+  "by_mute": 56.07306533552229
+ },
+ {
+  "system": "split_score",
+  "name": "p7_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 9.808165024352553,
+  "mute_spec": 12.135281749450053,
+  "by_mute": 48.92170366399698
+ },
+ {
+  "system": "split_app",
+  "name": "p7_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -0.8189540187129138,
+  "mute_spec": -1.0490045167327278,
+  "by_mute": 18.6291076357967
+ },
+ {
+  "system": "split_guided",
+  "name": "p7_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": -0.4102170968573868,
+  "mute_spec": -0.6226243543868739,
+  "by_mute": 19.0657083891832
+ },
+ {
+  "system": "split_score",
+  "name": "p7_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 10.808002096612421,
+  "mute_spec": 11.680769714601551,
+  "by_mute": 38.52172547953603
+ },
+ {
+  "system": "split_app",
+  "name": "p7_octave_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 1.7411948819909733,
+  "mute_spec": 1.7118951827364028,
+  "by_mute": 23.80128421495645
+ },
+ {
+  "system": "split_guided",
+  "name": "p7_octave_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 1.3889215672140458,
+  "mute_spec": 1.3861995581608464,
+  "by_mute": 23.790234795702293
+ },
+ {
+  "system": "split_score",
+  "name": "p7_octave_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 1.347818662861098,
+  "mute_spec": 1.1237752174391566,
+  "by_mute": 21.927193438140723
+ },
+ {
+  "system": "split_app",
+  "name": "p8_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 6.833319400964682,
+  "mute_spec": 8.301700082852756,
+  "by_mute": 39.89415768726431
+ },
+ {
+  "system": "split_guided",
+  "name": "p8_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 6.756137069578209,
+  "mute_spec": 8.412718356780369,
+  "by_mute": 39.4468229740228
+ },
+ {
+  "system": "split_score",
+  "name": "p8_melody_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 7.730187040795785,
+  "mute_spec": 8.488905202904654,
+  "by_mute": 43.35970746916864
+ },
+ {
+  "system": "split_app",
+  "name": "p8_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 2.8280267309586353,
+  "mute_spec": 2.511090712955626,
+  "by_mute": 37.30580190710288
+ },
+ {
+  "system": "split_guided",
+  "name": "p8_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 2.9181293616840103,
+  "mute_spec": 3.2725577802589334,
+  "by_mute": 34.6940777402946
+ },
+ {
+  "system": "split_score",
+  "name": "p8_chord_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 0.35873692848788835,
+  "mute_spec": -0.7622274592738547,
+  "by_mute": 37.6495464912937
+ },
+ {
+  "system": "split_app",
+  "name": "p8_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.1383812624180543,
+  "mute_spec": 3.391661014122059,
+  "by_mute": 19.599327097379817
+ },
+ {
+  "system": "split_guided",
+  "name": "p8_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.1497230384163064,
+  "mute_spec": 3.3948213196821033,
+  "by_mute": 19.602390146194026
+ },
+ {
+  "system": "split_score",
+  "name": "p8_octave_drums",
+  "hit": true,
+  "stem": "bass",
+  "mute": 3.3457067911514553,
+  "mute_spec": 4.050965205420175,
+  "by_mute": 41.00340941324458
+ },
+ {
+  "system": "split_app",
+  "name": "s1_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 14.502769572648601,
+  "mute_spec": 15.668044083978215,
+  "by_mute": 35.43314430803186
+ },
+ {
+  "system": "split_guided",
+  "name": "s1_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 12.935503043130412,
+  "mute_spec": 13.774532699696877,
+  "by_mute": 35.64571862410303
+ },
+ {
+  "system": "split_score",
+  "name": "s1_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 7.616930618876393,
+  "mute_spec": 7.94539766877958,
+  "by_mute": 37.378246067649165
+ },
+ {
+  "system": "split_app",
+  "name": "s2_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 3.1093615127570278,
+  "mute_spec": 3.187936642853306,
+  "by_mute": 46.02464799400587
+ },
+ {
+  "system": "split_guided",
+  "name": "s2_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 9.117319720956038,
+  "mute_spec": 9.799700855281792,
+  "by_mute": 44.675070148093965
+ },
+ {
+  "system": "split_score",
+  "name": "s2_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 4.9804712018308575,
+  "mute_spec": 4.977469174168837,
+  "by_mute": 43.39775336683086
+ },
+ {
+  "system": "split_app",
+  "name": "s3_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 4.654859288410915,
+  "mute_spec": 4.630190763763869,
+  "by_mute": 22.003686983900757
+ },
+ {
+  "system": "split_guided",
+  "name": "s3_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 7.404152678493329,
+  "mute_spec": 8.064415955159863,
+  "by_mute": 33.421837744519934
+ },
+ {
+  "system": "split_score",
+  "name": "s3_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 8.620998929228676,
+  "mute_spec": 9.369881810867666,
+  "by_mute": 39.10596291939584
+ },
+ {
+  "system": "split_app",
+  "name": "s4_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 7.173643868095288,
+  "mute_spec": 7.095652831215531,
+  "by_mute": 34.48127500106758
+ },
+ {
+  "system": "split_guided",
+  "name": "s4_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 7.89361610236625,
+  "mute_spec": 7.895258550059383,
+  "by_mute": 35.58662714114299
+ },
+ {
+  "system": "split_score",
+  "name": "s4_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 9.13243983390505,
+  "mute_spec": 9.891582837165078,
+  "by_mute": 40.265452356247515
+ },
+ {
+  "system": "split_app",
+  "name": "s5_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 10.439213699286274,
+  "mute_spec": 10.741231193969028,
+  "by_mute": 30.694939867964024
+ },
+ {
+  "system": "split_guided",
+  "name": "s5_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 10.179227479938577,
+  "mute_spec": 10.52228643125458,
+  "by_mute": 30.753060537187938
+ },
+ {
+  "system": "split_score",
+  "name": "s5_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 9.052925544811828,
+  "mute_spec": 9.643177527646065,
+  "by_mute": 29.966617060444364
+ },
+ {
+  "system": "split_app",
+  "name": "s6_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 4.560321523032565,
+  "mute_spec": 4.341560882160508,
+  "by_mute": 28.420516581241316
+ },
+ {
+  "system": "split_guided",
+  "name": "s6_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 4.729348766492029,
+  "mute_spec": 4.510936953057974,
+  "by_mute": 28.640603653069313
+ },
+ {
+  "system": "split_score",
+  "name": "s6_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 5.2802557106251635,
+  "mute_spec": 5.830068300847816,
+  "by_mute": 35.714160373470364
+ },
+ {
+  "system": "split_app",
+  "name": "s7_voice_drums",
+  "hit": false,
+  "stem": "other",
+  "mute": 3.83440649335895e-08,
+  "mute_spec": 4.5880389123319824e-08,
+  "by_mute": 43.086093981019076
+ },
+ {
+  "system": "split_guided",
+  "name": "s7_voice_drums",
+  "hit": false,
+  "stem": "other",
+  "mute": 3.83440649335895e-08,
+  "mute_spec": 4.5880389123319824e-08,
+  "by_mute": 43.086093981019076
+ },
+ {
+  "system": "split_score",
+  "name": "s7_voice_drums",
+  "hit": true,
+  "stem": "other",
+  "mute": 0.7811340991207685,
+  "mute_spec": 0.903328376269066,
+  "by_mute": 39.871568757243175
+ },
+ {
+  "system": "split_app",
+  "name": "s8_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 5.875616279746102,
+  "mute_spec": 4.86971589146784,
+  "by_mute": 29.531480250805508
+ },
+ {
+  "system": "split_guided",
+  "name": "s8_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 5.880770539320305,
+  "mute_spec": 4.87773905046165,
+  "by_mute": 29.531515258407488
+ },
+ {
+  "system": "split_score",
+  "name": "s8_voice_drums",
+  "hit": true,
+  "stem": "vocals",
+  "mute": 5.117941919248864,
+  "mute_spec": 5.079940350377833,
+  "by_mute": 29.44021277534383
+ }
+]

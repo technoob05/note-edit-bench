@@ -52,7 +52,7 @@ Path("/content/gen.py").write_text(GEN)
 sh("nvidia-smi -L; pip -q install demucs soundfile uv 2>&1 | tail -3; pip list 2>/dev/null | grep -i demucs")
 sh(f"python /content/split.py {H}/in_split {O}")
 sh("git clone -q https://github.com/ACE-Music/ACE-Step-1.5 /content/ace && cd /content/ace && git fetch -q --depth 1 origin 2e59c9d00d62c86ddb3d3b779203a20663f001f7 && git checkout -q FETCH_HEAD && uv sync -q -p 3.11")
-sh(f"mkdir -p /content/ace_out /content/ace_cut; cp /content/gen.py /content/ace/gen.py; cd /content/ace && .venv/bin/python gen.py /content/ace_out;  for n in 1 2 3 4; do ffmpeg -v error -y -ss 10 -t 10 -i /content/ace_out/ace$n.flac -ac 1 -ar 44100 /content/ace_cut/ace$n.flac; cp /content/ace_out/ace$n.flac {O}/ace$n.flac; cp /content/ace_cut/ace$n.flac {O}/cut_ace$n.flac; done")
+sh(f"mkdir -p /content/ace_out /content/ace_cut; cp /content/gen.py /content/ace/gen.py; cd /content/ace && MPLBACKEND=Agg .venv/bin/python gen.py /content/ace_out;  for n in 1 2 3 4; do ffmpeg -v error -y -ss 10 -t 10 -i /content/ace_out/ace$n.flac -ac 1 -ar 44100 /content/ace_cut/ace$n.flac; cp /content/ace_out/ace$n.flac {O}/ace$n.flac; cp /content/ace_cut/ace$n.flac {O}/cut_ace$n.flac; done")
 sh(f"python /content/split.py /content/ace_cut {O}")
 sh("git clone -q --depth 1 https://github.com/ben2002chou/notesep /content/notesep; cd /content/notesep; uv venv -q -p 3.12 /content/ns; uv pip install -q -p /content/ns/bin/python . && /content/ns/bin/notesep download")
 for k in range(12):
