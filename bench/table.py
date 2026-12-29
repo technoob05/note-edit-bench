@@ -25,6 +25,21 @@ def read_inputs(cases_path, results_dir):
     if not cases:
         raise ValueError(f"{cases_path}: no cases")
 
+    # The table computes paired own-to-drums differences. A complete result
+    # system is not enough if the case manifest itself has lost a mix or
+    # assigned a counterpart to a different piece/kind.
+    for name, case in cases.items():
+        suffix = "_" + case["mix"]
+        if not name.endswith(suffix) or len(name) == len(suffix):
+            raise ValueError(f"{cases_path}: case {name} does not match mix suffix {suffix}")
+        pair = name[:-len(suffix)]
+        for mix in ("own", "band", "drums"):
+            counterpart = cases.get(f"{pair}_{mix}")
+            if counterpart is None:
+                raise ValueError(f"{cases_path}: incomplete case pair {pair}, missing {mix}")
+            if (counterpart["mix"], counterpart["piece"], counterpart["kind"]) != (mix, case["piece"], case["kind"]):
+                raise ValueError(f"{cases_path}: inconsistent case pair {pair}, {mix}")
+
     rows, seen, by_system = [], {}, {}
     for path in sorted(results_dir.glob("*.json")):
         if path.name == "table.json":
