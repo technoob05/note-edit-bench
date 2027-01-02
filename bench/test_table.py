@@ -38,6 +38,32 @@ class TableInputs(unittest.TestCase):
             finally:
                 write.assert_not_called()
 
+    def test_manifest_pair_coverage(self):
+        # Enumerate every nonempty subset of the three mixes. A full result
+        # system for a defective manifest must not bypass the pairing gate.
+        original = self.cases[:]
+        for bits in range(1, 8):
+            with self.subTest(bits=bits):
+                self.cases = [c for i, c in enumerate(original) if bits & (1 << i)]
+                rows = [dict(system="nothing", name=c["name"], mute=0) for c in self.cases]
+                if bits == 7:
+                    with self.fixture({"local.json": rows}) as write:
+                        table.main([])
+                    write.assert_called_once()
+                else:
+                    self.reject({"local.json": rows}, "incomplete case pair")
+
+    def test_manifest_pair_suffix_and_metadata_must_match(self):
+        for field, value in (("piece", 1), ("kind", "other"), ("mix", "own"), ("name", "wrong")):
+            with self.subTest(field=field):
+                original = self.cases
+                self.cases = [*original[:2], dict(original[2], **{field: value})]
+                rows = [dict(system="nothing", name=c["name"], mute=0) for c in self.cases]
+                try:
+                    self.reject({"local.json": rows}, "case pair|mix suffix")
+                finally:
+                    self.cases = original
+
     def test_duplicate_case_id(self):
         self.cases.append(dict(self.cases[0]))
         self.reject({"local.json": self.rows}, "duplicate case fixture_own")
